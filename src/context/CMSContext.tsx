@@ -34,7 +34,7 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [data, setData] = useState<PortfolioData>(initialPortfolioData);
   const [isLoaded, setIsLoaded] = useState(false);
   const [draftMode, setDraftMode] = useState(false);
-  const [darkMode, setDarkMode] = useState(true); // Default to Dark Theme
+  const [darkMode, setDarkMode] = useState(true);
 
   useEffect(() => {
     try {
@@ -50,10 +50,8 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       const savedTheme = localStorage.getItem('sampath_dark_mode');
       if (savedTheme === 'false') {
         setDarkMode(false);
-        document.documentElement.classList.remove('dark');
       } else {
         setDarkMode(true);
-        document.documentElement.classList.add('dark');
       }
     } catch (e) {
       console.error('Failed to load portfolio data from localStorage', e);
@@ -61,6 +59,15 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setIsLoaded(true);
     }
   }, []);
+
+  // Synchronize document root dark class whenever darkMode changes
+  useEffect(() => {
+    if (darkMode) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  }, [darkMode]);
 
   const saveData = (newData: PortfolioData) => {
     setData(newData);
@@ -81,11 +88,6 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const next = !darkMode;
     setDarkMode(next);
     localStorage.setItem('sampath_dark_mode', String(next));
-    if (next) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
   };
 
   const updateBio = (newBio: BioInfo) => {
