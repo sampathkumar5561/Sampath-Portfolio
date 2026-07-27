@@ -56,7 +56,7 @@ export default function AdminCMSPage() {
     if (passwordInput === 'Rukku2004' || passwordInput === 'admin') {
       setIsAuthenticated(true);
     } else {
-      alert('Incorrect password. Master key is: Rukku2004');
+      alert('Incorrect password. Please try again.');
     }
   };
 
@@ -152,7 +152,7 @@ export default function AdminCMSPage() {
               type="password"
               value={passwordInput}
               onChange={(e) => setPasswordInput(e.target.value)}
-              placeholder="Enter key: Rukku2004"
+              placeholder="Enter Master Password..."
               className="w-full p-3 bg-concrete-100 dark:bg-concrete-900 border border-concrete-300 dark:border-concrete-700 text-xs focus:outline-none focus:border-terracotta-500"
             />
           </div>
@@ -163,10 +163,6 @@ export default function AdminCMSPage() {
             Authenticate & Open CMS
           </button>
         </form>
-
-        <div className="text-center font-mono text-[11px] text-concrete-900 dark:text-concrete-200 border-t border-concrete-300 dark:border-concrete-700 pt-4">
-          Master Access Key: <code className="text-terracotta-500 dark:text-terracotta-400 font-bold text-xs bg-terracotta-500/10 px-2 py-0.5 border border-terracotta-500/30">Rukku2004</code>
-        </div>
       </div>
     );
   }
