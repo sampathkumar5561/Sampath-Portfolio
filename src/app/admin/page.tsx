@@ -2,8 +2,8 @@
 
 import React, { useState } from 'react';
 import { useCMS } from '@/context/CMSContext';
-import { CaseStudyProject, MaterialLibraryItem, ArchitecturalPhoto, WorkExperienceItem, ResearchPaper } from '@/types/portfolio';
-import { Lock, Settings, Plus, Trash2, Edit3, Save, RefreshCw, Download, Upload, CheckCircle2, ShieldCheck } from 'lucide-react';
+import { CaseStudyProject, MaterialLibraryItem, ArchitecturalPhoto, WorkExperienceItem, ResearchPaper, ResumeEducation, ResumeAchievement } from '@/types/portfolio';
+import { Lock, Plus, Trash2, Edit3, Save, RefreshCw, Download, Upload } from 'lucide-react';
 
 export default function AdminCMSPage() {
   const {
@@ -16,6 +16,9 @@ export default function AdminCMSPage() {
     deleteMaterial,
     updatePhoto,
     deletePhoto,
+    updateEducation,
+    updateAchievements,
+    updateSkillsList,
     resetToDefault,
     exportDataJSON,
     importDataJSON,
@@ -23,7 +26,7 @@ export default function AdminCMSPage() {
 
   const [passwordInput, setPasswordInput] = useState('');
   const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [activeTab, setActiveTab] = useState<'bio' | 'projects' | 'thesis' | 'materials' | 'photos' | 'research'>('bio');
+  const [activeTab, setActiveTab] = useState<'bio' | 'projects' | 'thesis' | 'materials' | 'photos' | 'research' | 'resume'>('bio');
 
   // Bio state editor
   const [bioForm, setBioForm] = useState(data.bio);
@@ -33,6 +36,11 @@ export default function AdminCMSPage() {
 
   // Active Material editor state
   const [editingMaterial, setEditingMaterial] = useState<MaterialLibraryItem | null>(null);
+
+  // Resume state editors
+  const [educationList, setEducationList] = useState<ResumeEducation[]>(data.education);
+  const [achievementsList, setAchievementsList] = useState<ResumeAchievement[]>(data.achievements);
+  const [skillsListForm, setSkillsListForm] = useState(data.skillsList);
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
@@ -67,6 +75,14 @@ export default function AdminCMSPage() {
     }
   };
 
+  const handleSaveResume = (e: React.FormEvent) => {
+    e.preventDefault();
+    updateEducation(educationList);
+    updateAchievements(achievementsList);
+    updateSkillsList(skillsListForm);
+    alert('Resume education, achievements, and skills updated successfully!');
+  };
+
   const handleImportFile = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
@@ -86,38 +102,38 @@ export default function AdminCMSPage() {
 
   if (!isAuthenticated) {
     return (
-      <div className="max-w-md mx-auto my-20 p-8 bg-[#ECEBE8] dark:bg-[#181818] border border-[#DDDDDD] dark:border-[#2A2A2A] space-y-6 font-sans">
+      <div className="max-w-md mx-auto my-20 p-8 bg-concrete-200 dark:bg-concrete-800 border border-concrete-300 dark:border-concrete-700 space-y-6 font-sans">
         <div className="text-center space-y-2">
-          <div className="w-12 h-12 bg-[#203A31] text-white flex items-center justify-center mx-auto">
+          <div className="w-12 h-12 bg-terracotta-500 text-white flex items-center justify-center mx-auto">
             <Lock className="w-6 h-6" />
           </div>
-          <h1 className="text-2xl font-light text-[#111111] dark:text-white">Admin CMS Portal</h1>
-          <p className="font-mono text-xs text-[#555555] dark:text-[#AAAAAA]">
-            Enter master key to manage projects, bio, material library, and research papers.
+          <h1 className="text-2xl font-display font-bold text-concrete-900 dark:text-white">Admin CMS Portal</h1>
+          <p className="font-mono text-xs text-concrete-800 dark:text-concrete-300">
+            Enter master key to manage projects, bio, material library, research papers, and resume details.
           </p>
         </div>
 
         <form onSubmit={handleLogin} className="space-y-4 font-mono text-xs">
           <div>
-            <label className="block text-[10px] uppercase text-[#888888] mb-1">Master Password Key</label>
+            <label className="block text-[10px] uppercase text-terracotta-500 font-bold mb-1">Master Password Key</label>
             <input
               type="password"
               value={passwordInput}
               onChange={(e) => setPasswordInput(e.target.value)}
               placeholder="Default key: sampath2026"
-              className="w-full p-3 bg-[#F7F6F2] dark:bg-[#111111] border border-[#DDDDDD] dark:border-[#333333] text-xs focus:outline-none focus:border-[#203A31]"
+              className="w-full p-3 bg-concrete-100 dark:bg-concrete-900 border border-concrete-300 dark:border-concrete-700 text-xs focus:outline-none focus:border-terracotta-500"
             />
           </div>
           <button
             type="submit"
-            className="w-full py-3 bg-[#203A31] text-white font-mono text-xs uppercase font-bold hover:opacity-90 transition-opacity"
+            className="w-full py-3 bg-terracotta-500 text-white font-mono text-xs uppercase font-bold hover:bg-terracotta-600 transition-colors"
           >
             Authenticate & Open CMS
           </button>
         </form>
 
-        <div className="text-center font-mono text-[10px] text-[#888888]">
-          Default Access Key: <code className="text-[#203A31] dark:text-[#709A8A] font-bold">sampath2026</code>
+        <div className="text-center font-mono text-[10px] text-concrete-800 dark:text-concrete-400">
+          Default Access Key: <code className="text-terracotta-500 dark:text-terracotta-400 font-bold">sampath2026</code>
         </div>
       </div>
     );
@@ -126,24 +142,24 @@ export default function AdminCMSPage() {
   return (
     <div className="max-w-7xl mx-auto px-4 md:px-8 py-12 space-y-10 font-sans">
       {/* CMS Header & Utility Bar */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between border-b border-[#DDDDDD] dark:border-[#222222] pb-6 gap-4">
+      <div className="flex flex-col md:flex-row md:items-center justify-between border-b border-concrete-300 dark:border-concrete-700 pb-6 gap-4">
         <div>
-          <span className="font-mono text-[10px] uppercase tracking-widest text-[#203A31] dark:text-[#709A8A]">
+          <span className="font-mono text-[10px] uppercase tracking-widest text-terracotta-500 dark:text-terracotta-400 font-bold">
             Administrative Content Manager
           </span>
-          <h1 className="text-3xl font-light text-[#111111] dark:text-white">Portfolio Admin Dashboard</h1>
+          <h1 className="text-3xl font-display font-bold text-concrete-900 dark:text-white">Portfolio Admin Dashboard</h1>
         </div>
 
         <div className="flex flex-wrap gap-2 font-mono text-xs">
           <button
             onClick={exportDataJSON}
-            className="px-3 py-1.5 border border-[#DDDDDD] dark:border-[#333333] hover:bg-[#ECEBE8] dark:hover:bg-[#222222] flex items-center gap-1.5"
+            className="px-3 py-1.5 border border-concrete-300 dark:border-concrete-700 hover:bg-concrete-200 dark:hover:bg-concrete-800 flex items-center gap-1.5"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Export JSON</span>
           </button>
 
-          <label className="px-3 py-1.5 border border-[#DDDDDD] dark:border-[#333333] hover:bg-[#ECEBE8] dark:hover:bg-[#222222] cursor-pointer flex items-center gap-1.5">
+          <label className="px-3 py-1.5 border border-concrete-300 dark:border-concrete-700 hover:bg-concrete-200 dark:hover:bg-concrete-800 cursor-pointer flex items-center gap-1.5">
             <Upload className="w-3.5 h-3.5" />
             <span>Import JSON</span>
             <input type="file" accept=".json" onChange={handleImportFile} className="hidden" />
@@ -153,7 +169,7 @@ export default function AdminCMSPage() {
             onClick={() => {
               if (confirm('Reset all content to default portfolio data?')) resetToDefault();
             }}
-            className="px-3 py-1.5 border border-red-300 text-red-700 dark:border-red-900 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950 flex items-center gap-1.5"
+            className="px-3 py-1.5 border border-red-400 text-red-600 dark:border-red-800 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950 flex items-center gap-1.5 font-bold"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             <span>Reset to Default</span>
@@ -162,10 +178,11 @@ export default function AdminCMSPage() {
       </div>
 
       {/* Admin Section Tabs */}
-      <div className="flex flex-wrap gap-2 font-mono text-xs border-b border-[#DDDDDD] dark:border-[#222222] pb-4">
+      <div className="flex flex-wrap gap-2 font-mono text-xs border-b border-concrete-300 dark:border-concrete-700 pb-4">
         {[
-          { id: 'bio', label: 'Biography & Personal Brand' },
+          { id: 'bio', label: 'Biography & Brand' },
           { id: 'projects', label: `Projects (${data.projects.length})` },
+          { id: 'resume', label: 'Resume & CV' },
           { id: 'thesis', label: 'Thesis Monograph' },
           { id: 'materials', label: `Material Library (${data.materials.length})` },
           { id: 'photos', label: `Photography (${data.photos.length})` },
@@ -176,8 +193,8 @@ export default function AdminCMSPage() {
             onClick={() => setActiveTab(tab.id as any)}
             className={`px-4 py-2 border text-[11px] uppercase transition-all ${
               activeTab === tab.id
-                ? 'border-[#203A31] bg-[#203A31] text-white dark:border-white dark:bg-white dark:text-black font-bold'
-                : 'border-[#DDDDDD] dark:border-[#333333] text-[#555555] dark:text-[#AAAAAA] hover:border-[#111111]'
+                ? 'border-terracotta-500 bg-terracotta-500 text-white dark:bg-terracotta-400 dark:text-black font-bold'
+                : 'border-concrete-300 dark:border-concrete-700 text-concrete-800 dark:text-concrete-300 hover:border-terracotta-500'
             }`}
           >
             {tab.label}
@@ -187,87 +204,87 @@ export default function AdminCMSPage() {
 
       {/* TAB 01: BIO EDITOR */}
       {activeTab === 'bio' && (
-        <form onSubmit={handleSaveBio} className="bg-[#ECEBE8] dark:bg-[#181818] p-8 border border-[#DDDDDD] dark:border-[#2A2A2A] space-y-6 font-mono text-xs">
+        <form onSubmit={handleSaveBio} className="bg-concrete-200 dark:bg-concrete-800 p-8 border border-concrete-300 dark:border-concrete-700 space-y-6 font-mono text-xs">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <label className="block text-[10px] uppercase text-[#888888] mb-1">Full Name</label>
+              <label className="block text-[10px] uppercase text-terracotta-500 font-bold mb-1">Full Name</label>
               <input
                 type="text"
                 value={bioForm.name}
                 onChange={(e) => setBioForm({ ...bioForm, name: e.target.value })}
-                className="w-full p-2.5 bg-[#F7F6F2] dark:bg-[#111111] border border-[#DDDDDD] dark:border-[#333333]"
+                className="w-full p-2.5 bg-concrete-100 dark:bg-concrete-900 border border-concrete-300 dark:border-concrete-700"
               />
             </div>
             <div>
-              <label className="block text-[10px] uppercase text-[#888888] mb-1">Title</label>
+              <label className="block text-[10px] uppercase text-terracotta-500 font-bold mb-1">Title</label>
               <input
                 type="text"
                 value={bioForm.title}
                 onChange={(e) => setBioForm({ ...bioForm, title: e.target.value })}
-                className="w-full p-2.5 bg-[#F7F6F2] dark:bg-[#111111] border border-[#DDDDDD] dark:border-[#333333]"
+                className="w-full p-2.5 bg-concrete-100 dark:bg-concrete-900 border border-concrete-300 dark:border-concrete-700"
               />
             </div>
             <div>
-              <label className="block text-[10px] uppercase text-[#888888] mb-1">Email</label>
+              <label className="block text-[10px] uppercase text-terracotta-500 font-bold mb-1">Email</label>
               <input
                 type="text"
                 value={bioForm.email}
                 onChange={(e) => setBioForm({ ...bioForm, email: e.target.value })}
-                className="w-full p-2.5 bg-[#F7F6F2] dark:bg-[#111111] border border-[#DDDDDD] dark:border-[#333333]"
+                className="w-full p-2.5 bg-concrete-100 dark:bg-concrete-900 border border-concrete-300 dark:border-concrete-700"
               />
             </div>
             <div>
-              <label className="block text-[10px] uppercase text-[#888888] mb-1">Phone</label>
+              <label className="block text-[10px] uppercase text-terracotta-500 font-bold mb-1">Phone</label>
               <input
                 type="text"
                 value={bioForm.phone}
                 onChange={(e) => setBioForm({ ...bioForm, phone: e.target.value })}
-                className="w-full p-2.5 bg-[#F7F6F2] dark:bg-[#111111] border border-[#DDDDDD] dark:border-[#333333]"
+                className="w-full p-2.5 bg-concrete-100 dark:bg-concrete-900 border border-concrete-300 dark:border-concrete-700"
               />
             </div>
             <div>
-              <label className="block text-[10px] uppercase text-[#888888] mb-1">Location</label>
+              <label className="block text-[10px] uppercase text-terracotta-500 font-bold mb-1">Location</label>
               <input
                 type="text"
                 value={bioForm.location}
                 onChange={(e) => setBioForm({ ...bioForm, location: e.target.value })}
-                className="w-full p-2.5 bg-[#F7F6F2] dark:bg-[#111111] border border-[#DDDDDD] dark:border-[#333333]"
+                className="w-full p-2.5 bg-concrete-100 dark:bg-concrete-900 border border-concrete-300 dark:border-concrete-700"
               />
             </div>
             <div>
-              <label className="block text-[10px] uppercase text-[#888888] mb-1">Portrait URL</label>
+              <label className="block text-[10px] uppercase text-terracotta-500 font-bold mb-1">Portrait URL</label>
               <input
                 type="text"
                 value={bioForm.portraitUrl}
                 onChange={(e) => setBioForm({ ...bioForm, portraitUrl: e.target.value })}
-                className="w-full p-2.5 bg-[#F7F6F2] dark:bg-[#111111] border border-[#DDDDDD] dark:border-[#333333]"
+                className="w-full p-2.5 bg-concrete-100 dark:bg-concrete-900 border border-concrete-300 dark:border-concrete-700"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-[10px] uppercase text-[#888888] mb-1">Biography Text</label>
+            <label className="block text-[10px] uppercase text-terracotta-500 font-bold mb-1">Biography Text</label>
             <textarea
               rows={4}
               value={bioForm.biography}
               onChange={(e) => setBioForm({ ...bioForm, biography: e.target.value })}
-              className="w-full p-3 bg-[#F7F6F2] dark:bg-[#111111] border border-[#DDDDDD] dark:border-[#333333]"
+              className="w-full p-3 bg-concrete-100 dark:bg-concrete-900 border border-concrete-300 dark:border-concrete-700"
             />
           </div>
 
           <div>
-            <label className="block text-[10px] uppercase text-[#888888] mb-1">Design Philosophy</label>
+            <label className="block text-[10px] uppercase text-terracotta-500 font-bold mb-1">Design Philosophy</label>
             <textarea
               rows={3}
               value={bioForm.designPhilosophy}
               onChange={(e) => setBioForm({ ...bioForm, designPhilosophy: e.target.value })}
-              className="w-full p-3 bg-[#F7F6F2] dark:bg-[#111111] border border-[#DDDDDD] dark:border-[#333333]"
+              className="w-full p-3 bg-concrete-100 dark:bg-concrete-900 border border-concrete-300 dark:border-concrete-700"
             />
           </div>
 
           <button
             type="submit"
-            className="px-6 py-3 bg-[#203A31] text-white dark:bg-white dark:text-black font-bold uppercase flex items-center gap-2"
+            className="px-6 py-3 bg-terracotta-500 text-white font-bold uppercase flex items-center gap-2 hover:bg-terracotta-600 transition-colors"
           >
             <Save className="w-4 h-4" />
             <span>Save Bio Changes</span>
@@ -275,11 +292,189 @@ export default function AdminCMSPage() {
         </form>
       )}
 
-      {/* TAB 02: PROJECTS EDITOR */}
+      {/* TAB: RESUME EDITOR */}
+      {activeTab === 'resume' && (
+        <form onSubmit={handleSaveResume} className="space-y-8 font-mono text-xs">
+          {/* Education Editor */}
+          <div className="bg-concrete-200 dark:bg-concrete-800 p-6 border border-concrete-300 dark:border-concrete-700 space-y-4">
+            <div className="flex justify-between items-center border-b border-concrete-300 dark:border-concrete-700 pb-2">
+              <h3 className="font-display font-bold text-sm text-terracotta-500 dark:text-terracotta-400">
+                Education Entries ({educationList.length})
+              </h3>
+              <button
+                type="button"
+                onClick={() =>
+                  setEducationList([
+                    ...educationList,
+                    {
+                      institution: 'School / University Name',
+                      degree: 'Degree Title',
+                      duration: '2021 - 2026',
+                      highlights: ['Academic distinction'],
+                    },
+                  ])
+                }
+                className="px-3 py-1 bg-terracotta-500 text-white font-bold uppercase text-[10px] flex items-center gap-1"
+              >
+                <Plus className="w-3 h-3" />
+                <span>Add Education</span>
+              </button>
+            </div>
+
+            {educationList.map((edu, idx) => (
+              <div key={idx} className="p-4 bg-concrete-100 dark:bg-concrete-900 border border-concrete-300 dark:border-concrete-700 space-y-3">
+                <div className="flex justify-between items-center">
+                  <span className="font-bold text-[10px] uppercase text-terracotta-500">Education #{idx + 1}</span>
+                  <button
+                    type="button"
+                    onClick={() => setEducationList(educationList.filter((_, eIdx) => eIdx !== idx))}
+                    className="p-1 text-red-600 hover:bg-red-100 dark:hover:bg-red-950"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <input
+                    type="text"
+                    value={edu.institution}
+                    onChange={(e) => {
+                      const updated = [...educationList];
+                      updated[idx].institution = e.target.value;
+                      setEducationList(updated);
+                    }}
+                    placeholder="Institution"
+                    className="p-2 bg-concrete-200 dark:bg-concrete-800 border border-concrete-300 dark:border-concrete-700"
+                  />
+                  <input
+                    type="text"
+                    value={edu.degree}
+                    onChange={(e) => {
+                      const updated = [...educationList];
+                      updated[idx].degree = e.target.value;
+                      setEducationList(updated);
+                    }}
+                    placeholder="Degree"
+                    className="p-2 bg-concrete-200 dark:bg-concrete-800 border border-concrete-300 dark:border-concrete-700"
+                  />
+                  <input
+                    type="text"
+                    value={edu.duration}
+                    onChange={(e) => {
+                      const updated = [...educationList];
+                      updated[idx].duration = e.target.value;
+                      setEducationList(updated);
+                    }}
+                    placeholder="Duration"
+                    className="p-2 bg-concrete-200 dark:bg-concrete-800 border border-concrete-300 dark:border-concrete-700"
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Achievements Editor */}
+          <div className="bg-concrete-200 dark:bg-concrete-800 p-6 border border-concrete-300 dark:border-concrete-700 space-y-4">
+            <div className="flex justify-between items-center border-b border-concrete-300 dark:border-concrete-700 pb-2">
+              <h3 className="font-display font-bold text-sm text-terracotta-500 dark:text-terracotta-400">
+                Awards & Achievements ({achievementsList.length})
+              </h3>
+              <button
+                type="button"
+                onClick={() =>
+                  setAchievementsList([
+                    ...achievementsList,
+                    {
+                      title: 'Award / Honor Title',
+                      year: '2026',
+                      organization: 'Organization Name',
+                      description: 'Achievement details...',
+                    },
+                  ])
+                }
+                className="px-3 py-1 bg-terracotta-500 text-white font-bold uppercase text-[10px] flex items-center gap-1"
+              >
+                <Plus className="w-3 h-3" />
+                <span>Add Achievement</span>
+              </button>
+            </div>
+
+            {achievementsList.map((ach, idx) => (
+              <div key={idx} className="p-4 bg-concrete-100 dark:bg-concrete-900 border border-concrete-300 dark:border-concrete-700 space-y-3">
+                <div className="flex justify-between items-center">
+                  <span className="font-bold text-[10px] uppercase text-terracotta-500">Achievement #{idx + 1}</span>
+                  <button
+                    type="button"
+                    onClick={() => setAchievementsList(achievementsList.filter((_, aIdx) => aIdx !== idx))}
+                    className="p-1 text-red-600 hover:bg-red-100 dark:hover:bg-red-950"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <input
+                    type="text"
+                    value={ach.title}
+                    onChange={(e) => {
+                      const updated = [...achievementsList];
+                      updated[idx].title = e.target.value;
+                      setAchievementsList(updated);
+                    }}
+                    placeholder="Title"
+                    className="p-2 bg-concrete-200 dark:bg-concrete-800 border border-concrete-300 dark:border-concrete-700"
+                  />
+                  <input
+                    type="text"
+                    value={ach.organization}
+                    onChange={(e) => {
+                      const updated = [...achievementsList];
+                      updated[idx].organization = e.target.value;
+                      setAchievementsList(updated);
+                    }}
+                    placeholder="Organization"
+                    className="p-2 bg-concrete-200 dark:bg-concrete-800 border border-concrete-300 dark:border-concrete-700"
+                  />
+                  <input
+                    type="text"
+                    value={ach.year}
+                    onChange={(e) => {
+                      const updated = [...achievementsList];
+                      updated[idx].year = e.target.value;
+                      setAchievementsList(updated);
+                    }}
+                    placeholder="Year"
+                    className="p-2 bg-concrete-200 dark:bg-concrete-800 border border-concrete-300 dark:border-concrete-700"
+                  />
+                </div>
+                <input
+                  type="text"
+                  value={ach.description}
+                  onChange={(e) => {
+                    const updated = [...achievementsList];
+                    updated[idx].description = e.target.value;
+                    setAchievementsList(updated);
+                  }}
+                  placeholder="Description"
+                  className="w-full p-2 bg-concrete-200 dark:bg-concrete-800 border border-concrete-300 dark:border-concrete-700"
+                />
+              </div>
+            ))}
+          </div>
+
+          <button
+            type="submit"
+            className="px-6 py-3 bg-terracotta-500 text-white font-bold uppercase flex items-center gap-2 hover:bg-terracotta-600 transition-colors shadow-sm"
+          >
+            <Save className="w-4 h-4" />
+            <span>Save Resume Changes</span>
+          </button>
+        </form>
+      )}
+
+      {/* TAB: PROJECTS EDITOR */}
       {activeTab === 'projects' && (
         <div className="space-y-6">
           <div className="flex justify-between items-center">
-            <h3 className="font-mono text-xs font-bold uppercase text-[#888888]">
+            <h3 className="font-mono text-xs font-bold uppercase text-concrete-800 dark:text-concrete-300">
               All Case Study Projects ({data.projects.length})
             </h3>
             <button
@@ -308,7 +503,7 @@ export default function AdminCMSPage() {
                   lessonsLearned: [],
                 })
               }
-              className="px-4 py-2 bg-[#203A31] text-white font-mono text-xs uppercase font-bold flex items-center gap-1.5"
+              className="px-4 py-2 bg-terracotta-500 text-white font-mono text-xs uppercase font-bold flex items-center gap-1.5"
             >
               <Plus className="w-4 h-4" />
               <span>Add New Project</span>
@@ -317,15 +512,15 @@ export default function AdminCMSPage() {
 
           {editingProject ? (
             /* Editing Drawer */
-            <form onSubmit={handleSaveProject} className="bg-[#ECEBE8] dark:bg-[#181818] p-8 border border-[#DDDDDD] dark:border-[#2A2A2A] space-y-6 font-mono text-xs">
-              <div className="flex justify-between items-center border-b border-[#DDDDDD] dark:border-[#333333] pb-4">
-                <h4 className="font-bold text-sm text-[#111111] dark:text-white">
+            <form onSubmit={handleSaveProject} className="bg-concrete-200 dark:bg-concrete-800 p-8 border border-concrete-300 dark:border-concrete-700 space-y-6 font-mono text-xs">
+              <div className="flex justify-between items-center border-b border-concrete-300 dark:border-concrete-700 pb-4">
+                <h4 className="font-bold text-sm text-concrete-900 dark:text-white">
                   Editing: {editingProject.title}
                 </h4>
                 <button
                   type="button"
                   onClick={() => setEditingProject(null)}
-                  className="px-3 py-1 border border-[#DDDDDD] text-[#888888]"
+                  className="px-3 py-1 border border-concrete-400 text-concrete-800"
                 >
                   Cancel
                 </button>
@@ -333,29 +528,29 @@ export default function AdminCMSPage() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[10px] uppercase text-[#888888] mb-1">Title</label>
+                  <label className="block text-[10px] uppercase text-terracotta-500 font-bold mb-1">Title</label>
                   <input
                     type="text"
                     value={editingProject.title}
                     onChange={(e) => setEditingProject({ ...editingProject, title: e.target.value })}
-                    className="w-full p-2.5 bg-[#F7F6F2] dark:bg-[#111111] border border-[#DDDDDD] dark:border-[#333333]"
+                    className="w-full p-2.5 bg-concrete-100 dark:bg-concrete-900 border border-concrete-300 dark:border-concrete-700"
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] uppercase text-[#888888] mb-1">Slug</label>
+                  <label className="block text-[10px] uppercase text-terracotta-500 font-bold mb-1">Slug</label>
                   <input
                     type="text"
                     value={editingProject.slug}
                     onChange={(e) => setEditingProject({ ...editingProject, slug: e.target.value })}
-                    className="w-full p-2.5 bg-[#F7F6F2] dark:bg-[#111111] border border-[#DDDDDD] dark:border-[#333333]"
+                    className="w-full p-2.5 bg-concrete-100 dark:bg-concrete-900 border border-concrete-300 dark:border-concrete-700"
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] uppercase text-[#888888] mb-1">Category</label>
+                  <label className="block text-[10px] uppercase text-terracotta-500 font-bold mb-1">Category</label>
                   <select
                     value={editingProject.category}
                     onChange={(e) => setEditingProject({ ...editingProject, category: e.target.value as any })}
-                    className="w-full p-2.5 bg-[#F7F6F2] dark:bg-[#111111] border border-[#DDDDDD] dark:border-[#333333]"
+                    className="w-full p-2.5 bg-concrete-100 dark:bg-concrete-900 border border-concrete-300 dark:border-concrete-700"
                   >
                     <option value="Academic">Academic</option>
                     <option value="Thesis">Thesis</option>
@@ -364,30 +559,30 @@ export default function AdminCMSPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-[10px] uppercase text-[#888888] mb-1">Hero Image URL</label>
+                  <label className="block text-[10px] uppercase text-terracotta-500 font-bold mb-1">Hero Image URL</label>
                   <input
                     type="text"
                     value={editingProject.heroImage}
                     onChange={(e) => setEditingProject({ ...editingProject, heroImage: e.target.value })}
-                    className="w-full p-2.5 bg-[#F7F6F2] dark:bg-[#111111] border border-[#DDDDDD] dark:border-[#333333]"
+                    className="w-full p-2.5 bg-concrete-100 dark:bg-concrete-900 border border-concrete-300 dark:border-concrete-700"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[10px] uppercase text-[#888888] mb-1">Summary</label>
+                <label className="block text-[10px] uppercase text-terracotta-500 font-bold mb-1">Summary</label>
                 <textarea
                   rows={3}
                   value={editingProject.summary}
                   onChange={(e) => setEditingProject({ ...editingProject, summary: e.target.value })}
-                  className="w-full p-3 bg-[#F7F6F2] dark:bg-[#111111] border border-[#DDDDDD] dark:border-[#333333]"
+                  className="w-full p-3 bg-concrete-100 dark:bg-concrete-900 border border-concrete-300 dark:border-concrete-700"
                 />
               </div>
 
               <div className="flex gap-4">
                 <button
                   type="submit"
-                  className="px-6 py-2.5 bg-[#203A31] text-white font-bold uppercase flex items-center gap-1.5"
+                  className="px-6 py-2.5 bg-terracotta-500 text-white font-bold uppercase flex items-center gap-1.5"
                 >
                   <Save className="w-4 h-4" />
                   <span>Save Project</span>
@@ -400,20 +595,20 @@ export default function AdminCMSPage() {
               {data.projects.map((p) => (
                 <div
                   key={p.id}
-                  className="bg-[#ECEBE8] dark:bg-[#181818] border border-[#DDDDDD] dark:border-[#2A2A2A] p-4 flex items-center justify-between"
+                  className="bg-concrete-200 dark:bg-concrete-800 border border-concrete-300 dark:border-concrete-700 p-4 flex items-center justify-between"
                 >
                   <div className="flex items-center gap-4">
-                    <img src={p.heroImage} alt={p.title} className="w-12 h-12 object-cover border border-[#DDDDDD]" />
+                    <img src={p.heroImage} alt={p.title} className="w-12 h-12 object-cover border border-concrete-300" />
                     <div>
-                      <div className="font-bold text-sm text-[#111111] dark:text-white">{p.title}</div>
-                      <div className="text-[10px] text-[#888888]">{p.category} • {p.location} ({p.year})</div>
+                      <div className="font-bold text-sm text-concrete-900 dark:text-white">{p.title}</div>
+                      <div className="text-[10px] text-concrete-800 dark:text-concrete-300">{p.category} • {p.location} ({p.year})</div>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => setEditingProject(p)}
-                      className="px-3 py-1.5 border border-[#DDDDDD] dark:border-[#333333] hover:bg-[#203A31] hover:text-white transition-colors"
+                      className="px-3 py-1.5 border border-concrete-300 dark:border-concrete-700 hover:bg-terracotta-500 hover:text-white transition-colors"
                     >
                       <Edit3 className="w-3.5 h-3.5" />
                     </button>
@@ -421,7 +616,7 @@ export default function AdminCMSPage() {
                       onClick={() => {
                         if (confirm(`Delete project "${p.title}"?`)) deleteProject(p.id);
                       }}
-                      className="px-3 py-1.5 border border-red-300 text-red-700 hover:bg-red-600 hover:text-white transition-colors"
+                      className="px-3 py-1.5 border border-red-400 text-red-600 hover:bg-red-600 hover:text-white transition-colors"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
@@ -433,11 +628,11 @@ export default function AdminCMSPage() {
         </div>
       )}
 
-      {/* TAB 04: MATERIALS EDITOR */}
+      {/* TAB: MATERIALS EDITOR */}
       {activeTab === 'materials' && (
         <div className="space-y-6 font-mono text-xs">
           <div className="flex justify-between items-center">
-            <h3 className="font-bold uppercase text-[#888888]">Material Exploration Library</h3>
+            <h3 className="font-bold uppercase text-concrete-800 dark:text-concrete-300">Material Exploration Library</h3>
             <button
               onClick={() =>
                 setEditingMaterial({
@@ -458,7 +653,7 @@ export default function AdminCMSPage() {
                   constructionNotes: 'Notes...',
                 })
               }
-              className="px-4 py-2 bg-[#203A31] text-white font-bold uppercase flex items-center gap-1.5"
+              className="px-4 py-2 bg-terracotta-500 text-white font-bold uppercase flex items-center gap-1.5"
             >
               <Plus className="w-4 h-4" />
               <span>Add Material</span>
@@ -466,31 +661,31 @@ export default function AdminCMSPage() {
           </div>
 
           {editingMaterial && (
-            <form onSubmit={handleSaveMaterial} className="bg-[#ECEBE8] dark:bg-[#181818] p-6 border border-[#DDDDDD] dark:border-[#2A2A2A] space-y-4">
-              <div className="font-bold text-sm text-[#111111] dark:text-white">
+            <form onSubmit={handleSaveMaterial} className="bg-concrete-200 dark:bg-concrete-800 p-6 border border-concrete-300 dark:border-concrete-700 space-y-4">
+              <div className="font-bold text-sm text-concrete-900 dark:text-white">
                 Editing Material: {editingMaterial.name}
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[10px] uppercase text-[#888888] mb-1">Name</label>
+                  <label className="block text-[10px] uppercase text-terracotta-500 font-bold mb-1">Name</label>
                   <input
                     type="text"
                     value={editingMaterial.name}
                     onChange={(e) => setEditingMaterial({ ...editingMaterial, name: e.target.value })}
-                    className="w-full p-2 bg-[#F7F6F2] dark:bg-[#111111] border border-[#DDDDDD]"
+                    className="w-full p-2 bg-concrete-100 dark:bg-concrete-900 border border-concrete-300 dark:border-concrete-700"
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] uppercase text-[#888888] mb-1">Category</label>
+                  <label className="block text-[10px] uppercase text-terracotta-500 font-bold mb-1">Category</label>
                   <input
                     type="text"
                     value={editingMaterial.category}
                     onChange={(e) => setEditingMaterial({ ...editingMaterial, category: e.target.value })}
-                    className="w-full p-2 bg-[#F7F6F2] dark:bg-[#111111] border border-[#DDDDDD]"
+                    className="w-full p-2 bg-concrete-100 dark:bg-concrete-900 border border-concrete-300 dark:border-concrete-700"
                   />
                 </div>
               </div>
-              <button type="submit" className="px-5 py-2 bg-[#203A31] text-white font-bold uppercase">
+              <button type="submit" className="px-5 py-2 bg-terracotta-500 text-white font-bold uppercase">
                 Save Material
               </button>
             </form>
@@ -498,19 +693,19 @@ export default function AdminCMSPage() {
 
           <div className="space-y-2">
             {data.materials.map((m) => (
-              <div key={m.id} className="bg-[#ECEBE8] dark:bg-[#181818] border border-[#DDDDDD] p-3 flex justify-between items-center">
+              <div key={m.id} className="bg-concrete-200 dark:bg-concrete-800 border border-concrete-300 dark:border-concrete-700 p-3 flex justify-between items-center">
                 <div className="flex items-center gap-3">
                   <img src={m.textureImage} alt={m.name} className="w-10 h-10 object-cover" />
                   <div>
-                    <div className="font-bold text-sm text-[#111111] dark:text-white">{m.name}</div>
-                    <div className="text-[10px] text-[#888888]">{m.category}</div>
+                    <div className="font-bold text-sm text-concrete-900 dark:text-white">{m.name}</div>
+                    <div className="text-[10px] text-concrete-800 dark:text-concrete-300">{m.category}</div>
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
-                  <button onClick={() => setEditingMaterial(m)} className="p-2 border border-[#DDDDDD]">
+                  <button onClick={() => setEditingMaterial(m)} className="p-2 border border-concrete-300 dark:border-concrete-700">
                     <Edit3 className="w-3.5 h-3.5" />
                   </button>
-                  <button onClick={() => deleteMaterial(m.id)} className="p-2 border border-red-300 text-red-600">
+                  <button onClick={() => deleteMaterial(m.id)} className="p-2 border border-red-400 text-red-600">
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
                 </div>

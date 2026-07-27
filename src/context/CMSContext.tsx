@@ -1,7 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { PortfolioData, CaseStudyProject, MaterialLibraryItem, ArchitecturalPhoto, WorkExperienceItem, ResearchPaper, BioInfo, ThesisProject } from '@/types/portfolio';
+import { PortfolioData, CaseStudyProject, MaterialLibraryItem, ArchitecturalPhoto, WorkExperienceItem, ResearchPaper, BioInfo, ThesisProject, ResumeEducation, ResumeAchievement } from '@/types/portfolio';
 import { initialPortfolioData } from '@/data/initialData';
 
 const LOCAL_STORAGE_KEY = 'sampath_architectural_portfolio_cms_v1';
@@ -23,6 +23,9 @@ interface CMSContextType {
   deletePhoto: (photoId: string) => void;
   updateExperience: (exp: WorkExperienceItem) => void;
   updateResearch: (paper: ResearchPaper) => void;
+  updateEducation: (education: ResumeEducation[]) => void;
+  updateAchievements: (achievements: ResumeAchievement[]) => void;
+  updateSkillsList: (skillsList: { category: string; skills: string[] }[]) => void;
   resetToDefault: () => void;
   exportDataJSON: () => void;
   importDataJSON: (jsonString: string) => boolean;
@@ -168,6 +171,18 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     saveData({ ...data, researchPapers: newPapers });
   };
 
+  const updateEducation = (education: ResumeEducation[]) => {
+    saveData({ ...data, education });
+  };
+
+  const updateAchievements = (achievements: ResumeAchievement[]) => {
+    saveData({ ...data, achievements });
+  };
+
+  const updateSkillsList = (skillsList: { category: string; skills: string[] }[]) => {
+    saveData({ ...data, skillsList });
+  };
+
   const resetToDefault = () => {
     saveData(initialPortfolioData);
   };
@@ -216,6 +231,9 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         deletePhoto,
         updateExperience,
         updateResearch,
+        updateEducation,
+        updateAchievements,
+        updateSkillsList,
         resetToDefault,
         exportDataJSON,
         importDataJSON,
