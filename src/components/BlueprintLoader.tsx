@@ -7,11 +7,18 @@ export const BlueprintLoader: React.FC = () => {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
+    // Hide scrollbar during preloader intro
+    document.body.style.overflow = 'hidden';
+
     const timer = setTimeout(() => {
       setIsLoading(false);
+      document.body.style.overflow = 'unset';
     }, 2000);
 
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      document.body.style.overflow = 'unset';
+    };
   }, []);
 
   return (

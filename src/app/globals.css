@@ -36,7 +36,7 @@
   }
 }
 
-/* Custom Brutalist Architectural Scrollbar */
+/* Subtle Architectural Concrete Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -48,9 +48,17 @@
   background: #121316;
 }
 ::-webkit-scrollbar-thumb {
-  background: #C85A32;
+  background: #B8B5AA;
+  border-radius: 3px;
 }
 .dark ::-webkit-scrollbar-thumb {
+  background: #2B2C32;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C85A32;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
   background: #E07A5F;
 }
 
