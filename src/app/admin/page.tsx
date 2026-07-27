@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { useCMS } from '@/context/CMSContext';
-import { CaseStudyProject, MaterialLibraryItem, ArchitecturalPhoto, WorkExperienceItem, ResearchPaper, ResumeEducation, ResumeAchievement } from '@/types/portfolio';
+import { CaseStudyProject, MaterialLibraryItem, ArchitecturalPhoto, WorkExperienceItem, ResearchPaper, ResumeEducation, ResumeAchievement, ThesisProject } from '@/types/portfolio';
 import { Lock, Plus, Trash2, Edit3, Save, RefreshCw, Download, Upload } from 'lucide-react';
 
 export default function AdminCMSPage() {
@@ -19,6 +19,7 @@ export default function AdminCMSPage() {
     updateEducation,
     updateAchievements,
     updateSkillsList,
+    updateResearch,
     resetToDefault,
     exportDataJSON,
     importDataJSON,
@@ -31,16 +32,24 @@ export default function AdminCMSPage() {
   // Bio state editor
   const [bioForm, setBioForm] = useState(data.bio);
 
+  // Thesis state editor
+  const [thesisForm, setThesisForm] = useState<ThesisProject>(data.thesis);
+
   // Active Project editor state
   const [editingProject, setEditingProject] = useState<CaseStudyProject | null>(null);
 
   // Active Material editor state
   const [editingMaterial, setEditingMaterial] = useState<MaterialLibraryItem | null>(null);
 
+  // Active Photo editor state
+  const [editingPhoto, setEditingPhoto] = useState<ArchitecturalPhoto | null>(null);
+
+  // Active Research editor state
+  const [editingResearch, setEditingResearch] = useState<ResearchPaper | null>(null);
+
   // Resume state editors
   const [educationList, setEducationList] = useState<ResumeEducation[]>(data.education);
   const [achievementsList, setAchievementsList] = useState<ResumeAchievement[]>(data.achievements);
-  const [skillsListForm, setSkillsListForm] = useState(data.skillsList);
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
@@ -55,6 +64,12 @@ export default function AdminCMSPage() {
     e.preventDefault();
     updateBio(bioForm);
     alert('Bio information updated successfully!');
+  };
+
+  const handleSaveThesis = (e: React.FormEvent) => {
+    e.preventDefault();
+    updateThesis(thesisForm);
+    alert('Thesis monograph updated successfully!');
   };
 
   const handleSaveProject = (e: React.FormEvent) => {
@@ -75,12 +90,29 @@ export default function AdminCMSPage() {
     }
   };
 
+  const handleSavePhoto = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (editingPhoto) {
+      updatePhoto(editingPhoto);
+      setEditingPhoto(null);
+      alert('Photo entry saved successfully!');
+    }
+  };
+
+  const handleSaveResearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (editingResearch) {
+      updateResearch(editingResearch);
+      setEditingResearch(null);
+      alert('Research paper saved successfully!');
+    }
+  };
+
   const handleSaveResume = (e: React.FormEvent) => {
     e.preventDefault();
     updateEducation(educationList);
     updateAchievements(achievementsList);
-    updateSkillsList(skillsListForm);
-    alert('Resume education, achievements, and skills updated successfully!');
+    alert('Resume education and achievements updated successfully!');
   };
 
   const handleImportFile = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -104,12 +136,12 @@ export default function AdminCMSPage() {
     return (
       <div className="max-w-md mx-auto my-20 p-8 bg-concrete-200 dark:bg-concrete-800 border border-concrete-300 dark:border-concrete-700 space-y-6 font-sans">
         <div className="text-center space-y-2">
-          <div className="w-12 h-12 bg-terracotta-500 text-white flex items-center justify-center mx-auto">
+          <div className="w-12 h-12 bg-terracotta-500 text-white flex items-center justify-center mx-auto font-bold">
             <Lock className="w-6 h-6" />
           </div>
           <h1 className="text-2xl font-display font-bold text-concrete-900 dark:text-white">Admin CMS Portal</h1>
           <p className="font-mono text-xs text-concrete-800 dark:text-concrete-300">
-            Enter master key to manage projects, bio, material library, research papers, and resume details.
+            Enter master key to manage projects, bio, thesis monograph, material library, photos, research papers, and resume details.
           </p>
         </div>
 
@@ -153,13 +185,13 @@ export default function AdminCMSPage() {
         <div className="flex flex-wrap gap-2 font-mono text-xs">
           <button
             onClick={exportDataJSON}
-            className="px-3 py-1.5 border border-concrete-300 dark:border-concrete-700 hover:bg-concrete-200 dark:hover:bg-concrete-800 flex items-center gap-1.5"
+            className="px-3 py-1.5 border border-concrete-300 dark:border-concrete-700 hover:bg-concrete-200 dark:hover:bg-concrete-800 flex items-center gap-1.5 font-bold"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Export JSON</span>
           </button>
 
-          <label className="px-3 py-1.5 border border-concrete-300 dark:border-concrete-700 hover:bg-concrete-200 dark:hover:bg-concrete-800 cursor-pointer flex items-center gap-1.5">
+          <label className="px-3 py-1.5 border border-concrete-300 dark:border-concrete-700 hover:bg-concrete-200 dark:hover:bg-concrete-800 cursor-pointer flex items-center gap-1.5 font-bold">
             <Upload className="w-3.5 h-3.5" />
             <span>Import JSON</span>
             <input type="file" accept=".json" onChange={handleImportFile} className="hidden" />
@@ -272,12 +304,78 @@ export default function AdminCMSPage() {
             />
           </div>
 
+          <button
+            type="submit"
+            className="px-6 py-3 bg-terracotta-500 text-white font-bold uppercase flex items-center gap-2 hover:bg-terracotta-600 transition-colors"
+          >
+            <Save className="w-4 h-4" />
+            <span>Save Bio Changes</span>
+          </button>
+        </form>
+      )}
+
+      {/* TAB: THESIS MONOGRAPH EDITOR */}
+      {activeTab === 'thesis' && (
+        <form onSubmit={handleSaveThesis} className="bg-concrete-200 dark:bg-concrete-800 p-8 border border-concrete-300 dark:border-concrete-700 space-y-6 font-mono text-xs">
+          <div className="font-display font-bold text-sm text-terracotta-500 dark:text-terracotta-400 border-b border-concrete-300 dark:border-concrete-700 pb-2">
+            Academic Thesis Monograph Details
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-[10px] uppercase text-terracotta-500 font-bold mb-1">Thesis Title</label>
+              <input
+                type="text"
+                value={thesisForm.title}
+                onChange={(e) => setThesisForm({ ...thesisForm, title: e.target.value })}
+                className="w-full p-2.5 bg-concrete-100 dark:bg-concrete-900 border border-concrete-300 dark:border-concrete-700"
+              />
+            </div>
+            <div>
+              <label className="block text-[10px] uppercase text-terracotta-500 font-bold mb-1">Subtitle</label>
+              <input
+                type="text"
+                value={thesisForm.subtitle}
+                onChange={(e) => setThesisForm({ ...thesisForm, subtitle: e.target.value })}
+                className="w-full p-2.5 bg-concrete-100 dark:bg-concrete-900 border border-concrete-300 dark:border-concrete-700"
+              />
+            </div>
+            <div>
+              <label className="block text-[10px] uppercase text-terracotta-500 font-bold mb-1">Solar Gain Reduction Metric</label>
+              <input
+                type="text"
+                value={thesisForm.solarGainReduction}
+                onChange={(e) => setThesisForm({ ...thesisForm, solarGainReduction: e.target.value })}
+                className="w-full p-2.5 bg-concrete-100 dark:bg-concrete-900 border border-concrete-300 dark:border-concrete-700"
+              />
+            </div>
+            <div>
+              <label className="block text-[10px] uppercase text-terracotta-500 font-bold mb-1">Carbon Sequestered Metric</label>
+              <input
+                type="text"
+                value={thesisForm.carbonSequestered}
+                onChange={(e) => setThesisForm({ ...thesisForm, carbonSequestered: e.target.value })}
+                className="w-full p-2.5 bg-concrete-100 dark:bg-concrete-900 border border-concrete-300 dark:border-concrete-700"
+              />
+            </div>
+          </div>
+
           <div>
-            <label className="block text-[10px] uppercase text-terracotta-500 font-bold mb-1">Design Philosophy</label>
+            <label className="block text-[10px] uppercase text-terracotta-500 font-bold mb-1">Thesis Abstract</label>
+            <textarea
+              rows={4}
+              value={thesisForm.thesisAbstract}
+              onChange={(e) => setThesisForm({ ...thesisForm, thesisAbstract: e.target.value })}
+              className="w-full p-3 bg-concrete-100 dark:bg-concrete-900 border border-concrete-300 dark:border-concrete-700"
+            />
+          </div>
+
+          <div>
+            <label className="block text-[10px] uppercase text-terracotta-500 font-bold mb-1">Methodology & Simulation Notes</label>
             <textarea
               rows={3}
-              value={bioForm.designPhilosophy}
-              onChange={(e) => setBioForm({ ...bioForm, designPhilosophy: e.target.value })}
+              value={thesisForm.methodology}
+              onChange={(e) => setThesisForm({ ...thesisForm, methodology: e.target.value })}
               className="w-full p-3 bg-concrete-100 dark:bg-concrete-900 border border-concrete-300 dark:border-concrete-700"
             />
           </div>
@@ -287,7 +385,7 @@ export default function AdminCMSPage() {
             className="px-6 py-3 bg-terracotta-500 text-white font-bold uppercase flex items-center gap-2 hover:bg-terracotta-600 transition-colors"
           >
             <Save className="w-4 h-4" />
-            <span>Save Bio Changes</span>
+            <span>Save Thesis Changes</span>
           </button>
         </form>
       )}
@@ -707,6 +805,164 @@ export default function AdminCMSPage() {
                   </button>
                   <button onClick={() => deleteMaterial(m.id)} className="p-2 border border-red-400 text-red-600">
                     <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* TAB: PHOTOGRAPHY EDITOR */}
+      {activeTab === 'photos' && (
+        <div className="space-y-6 font-mono text-xs">
+          <div className="flex justify-between items-center">
+            <h3 className="font-bold uppercase text-concrete-800 dark:text-concrete-300">Architectural Photography Gallery ({data.photos.length})</h3>
+            <button
+              onClick={() =>
+                setEditingPhoto({
+                  id: `photo-${Date.now()}`,
+                  title: 'New Photography Entry',
+                  category: 'Brutalist Monoliths',
+                  camera: 'Sony A7IV',
+                  focalLength: '24mm',
+                  aperture: 'f/8',
+                  iso: '100',
+                  location: 'City, Country',
+                  year: '2026',
+                  imageUrl: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&q=80&w=800',
+                  description: 'Photo details...',
+                })
+              }
+              className="px-4 py-2 bg-terracotta-500 text-white font-bold uppercase flex items-center gap-1.5"
+            >
+              <Plus className="w-4 h-4" />
+              <span>Add Photo</span>
+            </button>
+          </div>
+
+          {editingPhoto && (
+            <form onSubmit={handleSavePhoto} className="bg-concrete-200 dark:bg-concrete-800 p-6 border border-concrete-300 dark:border-concrete-700 space-y-4">
+              <div className="font-bold text-sm text-concrete-900 dark:text-white">
+                Editing Photo: {editingPhoto.title}
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-[10px] uppercase text-terracotta-500 font-bold mb-1">Title</label>
+                  <input
+                    type="text"
+                    value={editingPhoto.title}
+                    onChange={(e) => setEditingPhoto({ ...editingPhoto, title: e.target.value })}
+                    className="w-full p-2 bg-concrete-100 dark:bg-concrete-900 border border-concrete-300 dark:border-concrete-700"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[10px] uppercase text-terracotta-500 font-bold mb-1">Image URL</label>
+                  <input
+                    type="text"
+                    value={editingPhoto.imageUrl}
+                    onChange={(e) => setEditingPhoto({ ...editingPhoto, imageUrl: e.target.value })}
+                    className="w-full p-2 bg-concrete-100 dark:bg-concrete-900 border border-concrete-300 dark:border-concrete-700"
+                  />
+                </div>
+              </div>
+              <button type="submit" className="px-5 py-2 bg-terracotta-500 text-white font-bold uppercase">
+                Save Photo
+              </button>
+            </form>
+          )}
+
+          <div className="space-y-2">
+            {data.photos.map((p) => (
+              <div key={p.id} className="bg-concrete-200 dark:bg-concrete-800 border border-concrete-300 dark:border-concrete-700 p-3 flex justify-between items-center">
+                <div className="flex items-center gap-3">
+                  <img src={p.imageUrl} alt={p.title} className="w-10 h-10 object-cover" />
+                  <div>
+                    <div className="font-bold text-sm text-concrete-900 dark:text-white">{p.title}</div>
+                    <div className="text-[10px] text-concrete-800 dark:text-concrete-300">{p.category} • {p.location}</div>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2">
+                  <button onClick={() => setEditingPhoto(p)} className="p-2 border border-concrete-300 dark:border-concrete-700">
+                    <Edit3 className="w-3.5 h-3.5" />
+                  </button>
+                  <button onClick={() => deletePhoto(p.id)} className="p-2 border border-red-400 text-red-600">
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* TAB: RESEARCH EDITOR */}
+      {activeTab === 'research' && (
+        <div className="space-y-6 font-mono text-xs">
+          <div className="flex justify-between items-center">
+            <h3 className="font-bold uppercase text-concrete-800 dark:text-concrete-300">Research Papers & Writings ({data.researchPapers.length})</h3>
+            <button
+              onClick={() =>
+                setEditingResearch({
+                  id: `res-${Date.now()}`,
+                  title: 'New Research Paper Title',
+                  journal: 'Journal of Architectural Science',
+                  year: '2026',
+                  category: 'Thermal Physics',
+                  abstract: 'Abstract summary...',
+                  readTime: '12 min read',
+                  citationCount: 0,
+                  pdfUrl: '/research.pdf',
+                })
+              }
+              className="px-4 py-2 bg-terracotta-500 text-white font-bold uppercase flex items-center gap-1.5"
+            >
+              <Plus className="w-4 h-4" />
+              <span>Add Research Paper</span>
+            </button>
+          </div>
+
+          {editingResearch && (
+            <form onSubmit={handleSaveResearch} className="bg-concrete-200 dark:bg-concrete-800 p-6 border border-concrete-300 dark:border-concrete-700 space-y-4">
+              <div className="font-bold text-sm text-concrete-900 dark:text-white">
+                Editing Research: {editingResearch.title}
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-[10px] uppercase text-terracotta-500 font-bold mb-1">Title</label>
+                  <input
+                    type="text"
+                    value={editingResearch.title}
+                    onChange={(e) => setEditingResearch({ ...editingResearch, title: e.target.value })}
+                    className="w-full p-2 bg-concrete-100 dark:bg-concrete-900 border border-concrete-300 dark:border-concrete-700"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[10px] uppercase text-terracotta-500 font-bold mb-1">Journal</label>
+                  <input
+                    type="text"
+                    value={editingResearch.journal}
+                    onChange={(e) => setEditingResearch({ ...editingResearch, journal: e.target.value })}
+                    className="w-full p-2 bg-concrete-100 dark:bg-concrete-900 border border-concrete-300 dark:border-concrete-700"
+                  />
+                </div>
+              </div>
+              <button type="submit" className="px-5 py-2 bg-terracotta-500 text-white font-bold uppercase">
+                Save Research Paper
+              </button>
+            </form>
+          )}
+
+          <div className="space-y-2">
+            {data.researchPapers.map((r) => (
+              <div key={r.id} className="bg-concrete-200 dark:bg-concrete-800 border border-concrete-300 dark:border-concrete-700 p-3 flex justify-between items-center">
+                <div>
+                  <div className="font-bold text-sm text-concrete-900 dark:text-white">{r.title}</div>
+                  <div className="text-[10px] text-concrete-800 dark:text-concrete-300">{r.journal} ({r.year}) • {r.category}</div>
+                </div>
+                <div className="flex items-center gap-2">
+                  <button onClick={() => setEditingResearch(r)} className="p-2 border border-concrete-300 dark:border-concrete-700">
+                    <Edit3 className="w-3.5 h-3.5" />
                   </button>
                 </div>
               </div>
