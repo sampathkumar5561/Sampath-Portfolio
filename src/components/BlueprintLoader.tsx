@@ -9,7 +9,7 @@ export const BlueprintLoader: React.FC = () => {
   useEffect(() => {
     const timer = setTimeout(() => {
       setIsLoading(false);
-    }, 2200);
+    }, 2000);
 
     return () => clearTimeout(timer);
   }, []);
@@ -20,32 +20,43 @@ export const BlueprintLoader: React.FC = () => {
         <motion.div
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, scale: 0.98 }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className="fixed inset-0 z-50 bg-concrete-900 text-concrete-100 flex flex-col items-center justify-center font-mono select-none overflow-hidden"
         >
-          {/* Central SK Logo & SAMPATH KUMAR Name Only */}
-          <div className="flex flex-col items-center justify-center space-y-8 text-center">
-            {/* Monumental SK Badge */}
+          {/* Conceptual Brutalist SK Logo & SAMPATH KUMAR Name */}
+          <div className="flex flex-col items-center justify-center space-y-10 text-center">
+            {/* Conceptual Brutalist Architectural SK Emblem */}
             <motion.div
-              initial={{ scale: 0.8, rotate: -6, opacity: 0 }}
-              animate={{ scale: 1, rotate: 0, opacity: 1 }}
-              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-              className="relative w-40 h-40 md:w-52 md:h-52 bg-terracotta-500 text-white flex items-center justify-center font-display font-black text-8xl md:text-9xl tracking-tighter shadow-2xl border-4 border-concrete-100/20"
+              initial={{ scale: 0.85, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+              className="relative p-8 border-2 border-terracotta-500 bg-concrete-900 shadow-2xl flex flex-col items-center justify-center"
             >
-              SK
-              {/* Corner Framing Marks */}
-              <div className="absolute -top-3 -left-3 w-5 h-5 border-t-2 border-l-2 border-white" />
-              <div className="absolute -top-3 -right-3 w-5 h-5 border-t-2 border-r-2 border-white" />
-              <div className="absolute -bottom-3 -left-3 w-5 h-5 border-b-2 border-l-2 border-white" />
-              <div className="absolute -bottom-3 -right-3 w-5 h-5 border-b-2 border-r-2 border-white" />
+              {/* Corner Architectural Intersection Plus (+) Nodes */}
+              <span className="absolute -top-2 -left-2 font-mono text-sm text-terracotta-500 font-bold leading-none select-none">+</span>
+              <span className="absolute -top-2 -right-2 font-mono text-sm text-terracotta-500 font-bold leading-none select-none">+</span>
+              <span className="absolute -bottom-2 -left-2 font-mono text-sm text-terracotta-500 font-bold leading-none select-none">+</span>
+              <span className="absolute -bottom-2 -right-2 font-mono text-sm text-terracotta-500 font-bold leading-none select-none">+</span>
+
+              {/* Structural S | K Monogram */}
+              <div className="flex items-center gap-3 font-display font-black text-6xl sm:text-8xl tracking-tighter text-concrete-100">
+                <span>S</span>
+                <span className="w-2.5 h-16 sm:h-20 bg-terracotta-500 block" />
+                <span>K</span>
+              </div>
+
+              {/* Sub-label Tectonic Marker */}
+              <div className="mt-3 font-mono text-[9px] uppercase tracking-[0.3em] text-terracotta-400 font-bold">
+                TECTONIC MATRIX
+              </div>
             </motion.div>
 
-            {/* SAMPATH KUMAR Title Only */}
+            {/* SAMPATH KUMAR Title */}
             <motion.h1
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.2 }}
-              className="font-display text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white uppercase"
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="font-display text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white uppercase"
             >
               SAMPATH KUMAR
             </motion.h1>

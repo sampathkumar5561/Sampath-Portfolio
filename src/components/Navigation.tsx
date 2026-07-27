@@ -46,10 +46,16 @@ export const Navigation: React.FC = () => {
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 md:px-8 flex items-center justify-between">
-          {/* Brand Monograph Title */}
+          {/* Conceptual Brutalist Brand Monogram */}
           <Link href="/" className="group flex items-center gap-3">
-            <div className="w-9 h-9 bg-terracotta-500 text-white flex items-center justify-center font-display font-bold text-sm tracking-tighter transition-transform group-hover:rotate-45 shadow-sm">
-              SK
+            <div className="relative border border-terracotta-500 bg-concrete-900 px-2 py-1 flex items-center gap-1 font-display font-black text-xs tracking-tighter text-white">
+              <span className="absolute -top-1 -left-1 text-[8px] text-terracotta-500 font-mono font-bold">+</span>
+              <span className="absolute -top-1 -right-1 text-[8px] text-terracotta-500 font-mono font-bold">+</span>
+              <span className="absolute -bottom-1 -left-1 text-[8px] text-terracotta-500 font-mono font-bold">+</span>
+              <span className="absolute -bottom-1 -right-1 text-[8px] text-terracotta-500 font-mono font-bold">+</span>
+              <span>S</span>
+              <span className="w-1 h-3 bg-terracotta-500 block" />
+              <span>K</span>
             </div>
             <div>
               <span className="block font-display font-bold text-base tracking-tight text-concrete-900 dark:text-concrete-100">
