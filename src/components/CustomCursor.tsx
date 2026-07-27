@@ -56,9 +56,9 @@ export const CustomCursor: React.FC = () => {
     >
       {/* Precision Crosshair Cursor */}
       <div className={`relative flex items-center justify-center transition-all duration-200 ${isHovered ? 'scale-150' : 'scale-100'}`}>
-        <div className="h-4 w-[1px] bg-[#203A31] dark:bg-[#A0C4B8] opacity-70" />
-        <div className="absolute h-[1px] w-4 bg-[#203A31] dark:bg-[#A0C4B8] opacity-70" />
-        <div className={`h-2 w-2 rounded-full border border-[#203A31] dark:border-[#A0C4B8] ${isHovered ? 'bg-[#203A31]/20 dark:bg-white/20' : 'bg-transparent'}`} />
+        <div className="h-4 w-[1px] bg-terracotta-500 dark:bg-terracotta-400 opacity-80" />
+        <div className="absolute h-[1px] w-4 bg-terracotta-500 dark:bg-terracotta-400 opacity-80" />
+        <div className={`h-2 w-2 rounded-full border border-terracotta-500 dark:border-terracotta-400 ${isHovered ? 'bg-terracotta-500/30 dark:bg-terracotta-400/30' : 'bg-transparent'}`} />
       </div>
     </div>
   );

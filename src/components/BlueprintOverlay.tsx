@@ -15,8 +15,8 @@ export const BlueprintOverlay: React.FC = () => {
         className="absolute inset-0" 
         style={{
           backgroundImage: `
-            linear-gradient(to right, #203A31 1px, transparent 1px),
-            linear-gradient(to bottom, #203A31 1px, transparent 1px)
+            linear-gradient(to right, #C85A32 1px, transparent 1px),
+            linear-gradient(to bottom, #C85A32 1px, transparent 1px)
           `,
           backgroundSize: '40px 40px',
         }}
@@ -26,24 +26,24 @@ export const BlueprintOverlay: React.FC = () => {
         className="absolute inset-0" 
         style={{
           backgroundImage: `
-            linear-gradient(to right, #203A31 0.5px, transparent 0.5px),
-            linear-gradient(to bottom, #203A31 0.5px, transparent 0.5px)
+            linear-gradient(to right, #C85A32 0.5px, transparent 0.5px),
+            linear-gradient(to bottom, #C85A32 0.5px, transparent 0.5px)
           `,
           backgroundSize: '10px 10px',
           opacity: 0.4,
         }}
       />
       {/* Corner Scale Rulers & Coordinate Markers */}
-      <div className="absolute top-2 left-4 font-mono text-[10px] tracking-widest text-[#203A31] dark:text-[#709A8A]">
+      <div className="absolute top-2 left-4 font-mono text-[10px] tracking-widest text-terracotta-500 dark:text-terracotta-400 font-bold">
         [SCALE 1:100 @ A1] • GRID REF: 77.2°E / 12.9°N • DRAFTING MODE ACTIVE
       </div>
-      <div className="absolute top-2 right-4 font-mono text-[10px] tracking-widest text-[#203A31] dark:text-[#709A8A]">
-        SAMPATH KUMAR • ARCHITECTURAL MONOGRAPH
+      <div className="absolute top-2 right-4 font-mono text-[10px] tracking-widest text-terracotta-500 dark:text-terracotta-400 font-bold">
+        SAMPATH KUMAR • BRUTALIST MONOGRAPH
       </div>
-      <div className="absolute bottom-2 left-4 font-mono text-[10px] tracking-widest text-[#203A31] dark:text-[#709A8A]">
+      <div className="absolute bottom-2 left-4 font-mono text-[10px] tracking-widest text-terracotta-500 dark:text-terracotta-400 font-bold">
         +0.000 FINISHED FLOOR LEVEL (FFL)
       </div>
-      <div className="absolute bottom-2 right-4 font-mono text-[10px] tracking-widest text-[#203A31] dark:text-[#709A8A]">
+      <div className="absolute bottom-2 right-4 font-mono text-[10px] tracking-widest text-terracotta-500 dark:text-terracotta-400 font-bold">
         AUTODESK CAD / RHINO MATRIX SYNC
       </div>
     </div>
