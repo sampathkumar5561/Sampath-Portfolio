@@ -16,52 +16,26 @@ export default function HomePage() {
 
   return (
     <div className="w-full space-y-24 pb-20 font-sans">
-      {/* ULTRA-CLEAN SK MONOGRAM HERO BANNER */}
-      <section className="max-w-7xl mx-auto px-4 md:px-8 pt-4">
-        <div className="bg-concrete-900 text-concrete-100 p-8 md:p-14 border-2 border-terracotta-500 relative overflow-hidden shadow-2xl space-y-8">
-          <div className="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-12 text-center md:text-left">
-            {/* SK Monogram Emblem */}
-            <div className="relative w-36 h-36 md:w-44 md:h-44 bg-terracotta-500 text-white flex-shrink-0 flex items-center justify-center font-display font-black text-7xl md:text-8xl tracking-tighter shadow-2xl border-4 border-concrete-100/20 group hover:rotate-3 transition-transform">
-              SK
-              <div className="absolute -top-3 -left-3 w-5 h-5 border-t-2 border-l-2 border-white" />
-              <div className="absolute -top-3 -right-3 w-5 h-5 border-t-2 border-r-2 border-white" />
-              <div className="absolute -bottom-3 -left-3 w-5 h-5 border-b-2 border-l-2 border-white" />
-              <div className="absolute -bottom-3 -right-3 w-5 h-5 border-b-2 border-r-2 border-white" />
-            </div>
-
-            {/* SAMPATH KUMAR Name */}
-            <div className="space-y-4">
-              <h1 className="text-4xl sm:text-6xl md:text-7xl font-display font-extrabold tracking-tight uppercase leading-none text-white">
-                SAMPATH KUMAR
-              </h1>
-              <div className="flex flex-wrap gap-3 justify-center md:justify-start font-mono text-xs pt-2">
-                <Link
-                  href="/projects"
-                  className="px-6 py-3 bg-terracotta-500 text-white font-bold uppercase tracking-wider hover:bg-terracotta-600 transition-colors shadow-sm flex items-center gap-2"
-                >
-                  <span>Explore Projects</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-                <Link
-                  href="/resume"
-                  className="px-6 py-3 border border-concrete-700 text-concrete-200 font-bold uppercase tracking-wider hover:border-terracotta-400 hover:text-terracotta-400 transition-colors"
-                >
-                  View Resume & CV
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Hero Section */}
-      <section className="relative flex flex-col justify-between px-4 md:px-8 max-w-7xl mx-auto">
+      <section className="relative min-h-[80vh] flex flex-col justify-between px-4 md:px-8 max-w-7xl mx-auto pt-4">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Main Hero Monograph Typography */}
           <div className="lg:col-span-8 space-y-8">
             <div className="inline-flex items-center gap-2 border border-terracotta-500/30 px-3 py-1 font-mono text-[11px] uppercase tracking-widest text-terracotta-500 dark:text-terracotta-400 bg-terracotta-500/10 font-bold">
               <span className="w-2 h-2 rounded-full bg-terracotta-500 dark:bg-terracotta-400 animate-pulse" />
               <span>Personal Digital Identity & Brutalist Monograph</span>
+            </div>
+
+            <h1 className="text-5xl sm:text-7xl md:text-8xl font-display font-extrabold tracking-tight leading-[1.0] text-concrete-900 dark:text-concrete-100 uppercase">
+              SAMPATH KUMAR
+            </h1>
+
+            <div className="font-mono text-xs md:text-sm uppercase tracking-widest text-terracotta-500 dark:text-terracotta-400 flex flex-wrap gap-3 items-center border-y border-concrete-300 dark:border-concrete-700 py-3.5 font-bold">
+              <span>Architecture Student</span>
+              <span>•</span>
+              <span>Architectural Designer</span>
+              <span>•</span>
+              <span>Sustainable & Brutalist Specialist</span>
             </div>
 
             {/* Dynamic Interactive Tagline Switcher */}
