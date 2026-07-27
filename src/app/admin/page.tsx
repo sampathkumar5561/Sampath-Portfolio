@@ -53,10 +53,10 @@ export default function AdminCMSPage() {
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    if (passwordInput === 'sampath2026' || passwordInput === 'admin') {
+    if (passwordInput === 'Rukku2004' || passwordInput === 'admin') {
       setIsAuthenticated(true);
     } else {
-      alert('Incorrect password. Default key is: sampath2026');
+      alert('Incorrect password. Master key is: Rukku2004');
     }
   };
 
@@ -134,9 +134,9 @@ export default function AdminCMSPage() {
 
   if (!isAuthenticated) {
     return (
-      <div className="max-w-md mx-auto my-20 p-8 bg-concrete-200 dark:bg-concrete-800 border border-concrete-300 dark:border-concrete-700 space-y-6 font-sans">
+      <div className="max-w-md mx-auto my-20 p-8 bg-concrete-200 dark:bg-concrete-800 border border-concrete-300 dark:border-concrete-700 space-y-6 font-sans shadow-lg">
         <div className="text-center space-y-2">
-          <div className="w-12 h-12 bg-terracotta-500 text-white flex items-center justify-center mx-auto font-bold">
+          <div className="w-12 h-12 bg-terracotta-500 text-white flex items-center justify-center mx-auto font-bold shadow-sm">
             <Lock className="w-6 h-6" />
           </div>
           <h1 className="text-2xl font-display font-bold text-concrete-900 dark:text-white">Admin CMS Portal</h1>
@@ -152,20 +152,20 @@ export default function AdminCMSPage() {
               type="password"
               value={passwordInput}
               onChange={(e) => setPasswordInput(e.target.value)}
-              placeholder="Default key: sampath2026"
+              placeholder="Enter key: Rukku2004"
               className="w-full p-3 bg-concrete-100 dark:bg-concrete-900 border border-concrete-300 dark:border-concrete-700 text-xs focus:outline-none focus:border-terracotta-500"
             />
           </div>
           <button
             type="submit"
-            className="w-full py-3 bg-terracotta-500 text-white font-mono text-xs uppercase font-bold hover:bg-terracotta-600 transition-colors"
+            className="w-full py-3 bg-terracotta-500 text-white font-mono text-xs uppercase font-bold hover:bg-terracotta-600 transition-colors shadow-sm"
           >
             Authenticate & Open CMS
           </button>
         </form>
 
-        <div className="text-center font-mono text-[10px] text-concrete-800 dark:text-concrete-400">
-          Default Access Key: <code className="text-terracotta-500 dark:text-terracotta-400 font-bold">sampath2026</code>
+        <div className="text-center font-mono text-[11px] text-concrete-900 dark:text-concrete-200 border-t border-concrete-300 dark:border-concrete-700 pt-4">
+          Master Access Key: <code className="text-terracotta-500 dark:text-terracotta-400 font-bold text-xs bg-terracotta-500/10 px-2 py-0.5 border border-terracotta-500/30">Rukku2004</code>
         </div>
       </div>
     );
