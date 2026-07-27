@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { useCMS } from '@/context/CMSContext';
 import { ImageComparisonSlider } from '@/components/ImageComparisonSlider';
-import { ArrowUpRight, ArrowRight, BookOpen, CheckCircle2, RefreshCw } from 'lucide-react';
+import { ArrowUpRight, ArrowRight, BookOpen, CheckCircle2 } from 'lucide-react';
 
 export default function HomePage() {
   const { data } = useCMS();
@@ -16,57 +16,25 @@ export default function HomePage() {
 
   return (
     <div className="w-full space-y-24 pb-20 font-sans">
-      {/* MONUMENTAL SK ARCHITECTURAL BANNER */}
+      {/* ULTRA-CLEAN SK MONOGRAM HERO BANNER */}
       <section className="max-w-7xl mx-auto px-4 md:px-8 pt-4">
-        <div className="bg-concrete-900 text-concrete-100 p-8 md:p-12 border-2 border-terracotta-500 relative overflow-hidden shadow-2xl space-y-8">
-          {/* Architectural Drafting Watermark Grid */}
-          <div 
-            className="absolute inset-0 opacity-10 pointer-events-none"
-            style={{
-              backgroundImage: `
-                linear-gradient(to right, #C85A32 1px, transparent 1px),
-                linear-gradient(to bottom, #C85A32 1px, transparent 1px)
-              `,
-              backgroundSize: '24px 24px',
-            }}
-          />
-
-          {/* Banner Top Status Bar */}
-          <div className="flex flex-wrap justify-between items-center text-[10px] font-mono uppercase tracking-widest text-terracotta-400 font-bold border-b border-concrete-800 pb-4 gap-2">
-            <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 bg-terracotta-500 rounded-full animate-ping" />
-              <span>[SCALE 1:100 @ A1] • OFFICIAL ARCHITECTURAL MONOGRAPH</span>
-            </div>
-            <div>BANGALORE / CHENNAI • INDIA</div>
-          </div>
-
-          {/* Main SK Badge & Title Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
-            {/* Monumental SK Monogram Emblem */}
-            <div className="lg:col-span-4 flex justify-center lg:justify-start">
-              <div className="relative w-40 h-40 md:w-48 md:h-48 bg-terracotta-500 text-white flex items-center justify-center font-display font-black text-7xl md:text-8xl tracking-tighter shadow-2xl border-4 border-concrete-100/20 group hover:rotate-3 transition-transform">
-                SK
-                {/* Precision Corner Crosshair Markers */}
-                <div className="absolute -top-3 -left-3 w-5 h-5 border-t-2 border-l-2 border-white" />
-                <div className="absolute -top-3 -right-3 w-5 h-5 border-t-2 border-r-2 border-white" />
-                <div className="absolute -bottom-3 -left-3 w-5 h-5 border-b-2 border-l-2 border-white" />
-                <div className="absolute -bottom-3 -right-3 w-5 h-5 border-b-2 border-r-2 border-white" />
-              </div>
+        <div className="bg-concrete-900 text-concrete-100 p-8 md:p-14 border-2 border-terracotta-500 relative overflow-hidden shadow-2xl space-y-8">
+          <div className="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-12 text-center md:text-left">
+            {/* SK Monogram Emblem */}
+            <div className="relative w-36 h-36 md:w-44 md:h-44 bg-terracotta-500 text-white flex-shrink-0 flex items-center justify-center font-display font-black text-7xl md:text-8xl tracking-tighter shadow-2xl border-4 border-concrete-100/20 group hover:rotate-3 transition-transform">
+              SK
+              <div className="absolute -top-3 -left-3 w-5 h-5 border-t-2 border-l-2 border-white" />
+              <div className="absolute -top-3 -right-3 w-5 h-5 border-t-2 border-r-2 border-white" />
+              <div className="absolute -bottom-3 -left-3 w-5 h-5 border-b-2 border-l-2 border-white" />
+              <div className="absolute -bottom-3 -right-3 w-5 h-5 border-b-2 border-r-2 border-white" />
             </div>
 
-            {/* Typography & Subtitle */}
-            <div className="lg:col-span-8 space-y-4 text-center lg:text-left">
+            {/* SAMPATH KUMAR Name */}
+            <div className="space-y-4">
               <h1 className="text-4xl sm:text-6xl md:text-7xl font-display font-extrabold tracking-tight uppercase leading-none text-white">
                 SAMPATH KUMAR
               </h1>
-              <p className="font-mono text-xs sm:text-sm text-terracotta-400 uppercase tracking-widest font-bold">
-                Architecture Student • Sustainable & Brutalist Monolithic Tectonics
-              </p>
-              <p className="text-sm md:text-base text-concrete-300 font-light max-w-2xl">
-                Designing climate-responsive structures, raw material assemblies, and high-density tropical habitats through rigorous research and spatial exploration.
-              </p>
-
-              <div className="pt-4 flex flex-wrap gap-3 justify-center lg:justify-start font-mono text-xs">
+              <div className="flex flex-wrap gap-3 justify-center md:justify-start font-mono text-xs pt-2">
                 <Link
                   href="/projects"
                   className="px-6 py-3 bg-terracotta-500 text-white font-bold uppercase tracking-wider hover:bg-terracotta-600 transition-colors shadow-sm flex items-center gap-2"
@@ -82,12 +50,6 @@ export default function HomePage() {
                 </Link>
               </div>
             </div>
-          </div>
-
-          {/* Banner Footer Scale Bar */}
-          <div className="pt-4 border-t border-concrete-800 flex justify-between items-center font-mono text-[10px] text-concrete-400">
-            <div>+0.000 FINISHED FLOOR LEVEL (FFL)</div>
-            <div className="text-terracotta-400 font-bold">SK MONOGRAPH MATRIX v2.0</div>
           </div>
         </div>
       </section>
