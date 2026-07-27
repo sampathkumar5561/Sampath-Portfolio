@@ -1,0 +1,333 @@
+'use client';
+
+import React, { useState } from 'react';
+import Link from 'next/link';
+import { useCMS } from '@/context/CMSContext';
+import { ImageComparisonSlider } from '@/components/ImageComparisonSlider';
+import { ArrowUpRight, ArrowRight, BookOpen, CheckCircle2 } from 'lucide-react';
+
+export default function HomePage() {
+  const { data } = useCMS();
+  const [activeTagline, setActiveTagline] = useState(0);
+
+  const featuredProjects = data.projects.filter((p) => p.isFeatured);
+  const featuredMaterials = data.materials.slice(0, 4);
+  const featuredPhotos = data.photos.slice(0, 4);
+
+  return (
+    <div className="w-full space-y-24 pb-20 font-sans">
+      {/* Hero Section */}
+      <section className="relative min-h-[85vh] flex flex-col justify-between px-4 md:px-8 max-w-7xl mx-auto pt-4">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Main Hero Monograph Typography */}
+          <div className="lg:col-span-8 space-y-8">
+            <div className="inline-flex items-center gap-2 border border-bronze-600/30 px-3 py-1 font-mono text-[11px] uppercase tracking-widest text-bronze-600 dark:text-bronze-400 bg-bronze-600/5">
+              <span className="w-2 h-2 rounded-full bg-bronze-600 dark:bg-bronze-400 animate-pulse" />
+              <span>Personal Digital Identity & Luxury Architectural Monograph</span>
+            </div>
+
+            <h1 className="text-5xl sm:text-7xl md:text-8xl font-serif font-light tracking-tight leading-[1.02] text-sandstone-900 dark:text-sandstone-50">
+              SAMPATH KUMAR
+            </h1>
+
+            <div className="font-mono text-xs md:text-sm uppercase tracking-widest text-bronze-600 dark:text-bronze-400 flex flex-wrap gap-3 items-center border-y border-sandstone-300 dark:border-obsidian-700 py-3.5 font-bold">
+              <span>Architecture Student</span>
+              <span>•</span>
+              <span>Architectural Designer</span>
+              <span>•</span>
+              <span>Sustainable & Brutalist Specialist</span>
+            </div>
+
+            {/* Dynamic Interactive Tagline Switcher */}
+            <div className="space-y-4">
+              <p className="text-xl sm:text-2xl md:text-3xl font-serif font-light text-sandstone-800 dark:text-sandstone-200 leading-relaxed italic">
+                "{data.bio.taglines[activeTagline]}"
+              </p>
+              <div className="flex gap-2 font-mono text-[10px]">
+                {data.bio.taglines.map((_, idx) => (
+                  <button
+                    key={idx}
+                    onClick={() => setActiveTagline(idx)}
+                    className={`px-3 py-1 border transition-all ${
+                      activeTagline === idx
+                        ? 'border-bronze-600 bg-bronze-600 text-white font-bold'
+                        : 'border-sandstone-300 dark:border-obsidian-600 text-sandstone-800 dark:text-sandstone-300 hover:border-bronze-600'
+                    }`}
+                  >
+                    0{idx + 1}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Quick Metrics & Call to Actions */}
+          <div className="lg:col-span-4 bg-sandstone-200 dark:bg-obsidian-800 p-6 border border-sandstone-300 dark:border-obsidian-700 space-y-6 shadow-sm">
+            <div className="font-serif font-bold text-xs uppercase tracking-widest text-bronze-600 dark:text-bronze-400 border-b border-sandstone-300 dark:border-obsidian-700 pb-2">
+              Key Focus Areas
+            </div>
+            <ul className="space-y-2.5 text-xs font-mono text-sandstone-800 dark:text-sandstone-200">
+              <li className="flex items-center gap-2">
+                <CheckCircle2 className="w-3.5 h-3.5 text-bronze-600 dark:text-bronze-400" />
+                <span>Sustainable Mass Timber & Earth Systems</span>
+              </li>
+              <li className="flex items-center gap-2">
+                <CheckCircle2 className="w-3.5 h-3.5 text-bronze-600 dark:text-bronze-400" />
+                <span>Brutalist Monolithic Spatial Tectonics</span>
+              </li>
+              <li className="flex items-center gap-2">
+                <CheckCircle2 className="w-3.5 h-3.5 text-bronze-600 dark:text-bronze-400" />
+                <span>Tropical Climate Micro-Modeling</span>
+              </li>
+              <li className="flex items-center gap-2">
+                <CheckCircle2 className="w-3.5 h-3.5 text-bronze-600 dark:text-bronze-400" />
+                <span>Architectural Photography & Publishing</span>
+              </li>
+            </ul>
+
+            <div className="pt-4 border-t border-sandstone-300 dark:border-obsidian-700 space-y-3">
+              <Link
+                href="/projects"
+                className="w-full flex items-center justify-between px-4 py-3 bg-bronze-600 text-white font-mono text-xs uppercase tracking-wider hover:bg-bronze-700 transition-colors shadow-sm font-bold"
+              >
+                <span>Explore Full Portfolio</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/thesis"
+                className="w-full flex items-center justify-between px-4 py-3 border border-bronze-600 text-bronze-600 dark:border-bronze-400 dark:text-bronze-400 font-mono text-xs uppercase tracking-wider hover:bg-bronze-600 hover:text-white transition-all font-bold"
+              >
+                <span>View Thesis Monograph</span>
+                <BookOpen className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        {/* Fullscreen Hero Banner Image */}
+        <div className="relative mt-12 w-full h-[450px] md:h-[580px] overflow-hidden border border-sandstone-300 dark:border-obsidian-700 group shadow-md">
+          <img
+            src={data.projects[0].heroImage}
+            alt={data.projects[0].title}
+            className="w-full h-full object-cover img-reveal-hover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent flex flex-col justify-end p-6 md:p-12 text-white font-sans">
+            <div className="font-mono text-xs uppercase tracking-widest text-bronze-400 font-bold mb-1">
+              Featured Case Study
+            </div>
+            <h2 className="text-3xl md:text-5xl font-serif font-light tracking-tight">{data.projects[0].title}</h2>
+            <p className="font-mono text-xs text-sandstone-200 mt-2 max-w-2xl line-clamp-1">
+              {data.projects[0].subtitle}
+            </p>
+            <div className="mt-6 flex gap-4 font-mono text-[11px]">
+              <Link
+                href={`/projects/${data.projects[0].slug}`}
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-bronze-600 text-white font-bold uppercase hover:bg-bronze-700 transition-colors shadow-sm"
+              >
+                <span>Inspect Monograph</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Projects Grid Section */}
+      <section className="max-w-7xl mx-auto px-4 md:px-8 space-y-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-sandstone-300 dark:border-obsidian-700 pb-6 gap-4">
+          <div>
+            <span className="font-mono text-[10px] uppercase tracking-widest text-bronze-600 dark:text-bronze-400 font-bold">
+              Curated Selection
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-serif font-light tracking-tight">Key Architectural Projects</h2>
+          </div>
+          <Link
+            href="/projects"
+            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-bronze-600 dark:text-bronze-400 hover:underline font-bold"
+          >
+            <span>View All Projects ({data.projects.length})</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {featuredProjects.map((project) => (
+            <div
+              key={project.id}
+              className="bg-sandstone-200 dark:bg-obsidian-800 border border-sandstone-300 dark:border-obsidian-700 flex flex-col justify-between group overflow-hidden shadow-sm"
+            >
+              <div className="relative h-64 overflow-hidden">
+                <img
+                  src={project.heroImage}
+                  alt={project.title}
+                  className="w-full h-full object-cover img-reveal-hover"
+                />
+                <div className="absolute top-3 left-3 bg-obsidian-900/90 text-white font-mono text-[10px] uppercase px-2.5 py-1 tracking-wider backdrop-blur-md">
+                  {project.category}
+                </div>
+                <div className="absolute top-3 right-3 bg-bronze-600 text-white font-mono text-[10px] uppercase px-2.5 py-1 tracking-wider font-bold">
+                  {project.year}
+                </div>
+              </div>
+
+              <div className="p-6 space-y-4 flex-1 flex flex-col justify-between">
+                <div>
+                  <span className="font-mono text-[10px] uppercase tracking-widest text-sandstone-800 dark:text-sandstone-400">
+                    {project.location} • {project.area}
+                  </span>
+                  <h3 className="text-2xl font-serif font-light tracking-tight text-sandstone-900 dark:text-white mt-1 group-hover:text-bronze-600 dark:group-hover:text-bronze-400 transition-colors">
+                    {project.title}
+                  </h3>
+                  <p className="text-xs text-sandstone-800 dark:text-sandstone-300 mt-2 line-clamp-2 leading-relaxed">
+                    {project.summary}
+                  </p>
+                </div>
+
+                <div className="pt-4 border-t border-sandstone-300 dark:border-obsidian-700 flex items-center justify-between font-mono text-xs">
+                  <span className="text-[10px] uppercase text-sandstone-800 dark:text-sandstone-400">{project.role}</span>
+                  <Link
+                    href={`/projects/${project.slug}`}
+                    className="inline-flex items-center gap-1 text-bronze-600 dark:text-bronze-400 font-bold group-hover:translate-x-1 transition-transform"
+                  >
+                    <span>Inspect</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Interactive Sketch vs Render Comparison Section */}
+      <section className="max-w-7xl mx-auto px-4 md:px-8 space-y-6">
+        <div className="border-b border-sandstone-300 dark:border-obsidian-700 pb-4">
+          <span className="font-mono text-[10px] uppercase tracking-widest text-bronze-600 dark:text-bronze-400 font-bold">
+            Design Process & Visualization
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-serif font-light tracking-tight">Hand Sketch vs Ray-Traced Execution</h2>
+          <p className="text-xs font-mono text-sandstone-800 dark:text-sandstone-300 mt-1">
+            Drag the divider slider to compare conceptual structural drawings against environmental simulation renders.
+          </p>
+        </div>
+
+        <ImageComparisonSlider
+          sketchUrl={data.projects[0].sketchVsRender?.sketchUrl || data.projects[0].heroImage}
+          renderUrl={data.projects[0].sketchVsRender?.renderUrl || data.projects[0].heroImage}
+          sketchLabel="01 • Conceptual Structural Sketch"
+          renderLabel="02 • Environmental Ray-Traced Monograph"
+          description={data.projects[0].sketchVsRender?.description}
+        />
+      </section>
+
+      {/* Material Exploration Library Teaser */}
+      <section className="max-w-7xl mx-auto px-4 md:px-8 space-y-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-sandstone-300 dark:border-obsidian-700 pb-6 gap-4">
+          <div>
+            <span className="font-mono text-[10px] uppercase tracking-widest text-bronze-600 dark:text-bronze-400 font-bold">
+              Tactile Experimentation
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-serif font-light tracking-tight">Architectural Material Library</h2>
+          </div>
+          <Link
+            href="/materials"
+            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-bronze-600 dark:text-bronze-400 hover:underline font-bold"
+          >
+            <span>Explore All Materials ({data.materials.length})</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {featuredMaterials.map((mat) => (
+            <Link
+              key={mat.id}
+              href={`/materials#${mat.slug}`}
+              className="bg-sandstone-200 dark:bg-obsidian-800 border border-sandstone-300 dark:border-obsidian-700 p-5 space-y-4 group hover:border-bronze-600 transition-all shadow-sm"
+            >
+              <div className="h-40 overflow-hidden relative">
+                <img
+                  src={mat.textureImage}
+                  alt={mat.name}
+                  className="w-full h-full object-cover img-reveal-hover"
+                />
+                <div className="absolute top-2 left-2 bg-obsidian-900/90 text-white font-mono text-[9px] uppercase px-2 py-0.5">
+                  {mat.category}
+                </div>
+              </div>
+              <div>
+                <h3 className="font-serif font-bold text-base text-sandstone-900 dark:text-white group-hover:text-bronze-600 dark:group-hover:text-bronze-400 transition-colors">
+                  {mat.name}
+                </h3>
+                <p className="text-xs text-sandstone-800 dark:text-sandstone-300 mt-1 line-clamp-2">
+                  {mat.description}
+                </p>
+              </div>
+              <div className="pt-3 border-t border-sandstone-300 dark:border-obsidian-700 flex justify-between items-center text-[10px] font-mono text-sandstone-800 dark:text-sandstone-400">
+                <span>Rating: {mat.sustainabilityRating}/5 ★</span>
+                <span className="uppercase text-bronze-600 dark:text-bronze-400 font-bold">{mat.thermalMassRating} Mass</span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Architectural Photography Teaser Wall */}
+      <section className="max-w-7xl mx-auto px-4 md:px-8 space-y-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-sandstone-300 dark:border-obsidian-700 pb-6 gap-4">
+          <div>
+            <span className="font-mono text-[10px] uppercase tracking-widest text-bronze-600 dark:text-bronze-400 font-bold">
+              Visual Observation
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-serif font-light tracking-tight">Architectural Photography Gallery</h2>
+          </div>
+          <Link
+            href="/photography"
+            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-bronze-600 dark:text-bronze-400 hover:underline font-bold"
+          >
+            <span>View Full Lightbox ({data.photos.length})</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {featuredPhotos.map((photo) => (
+            <Link
+              key={photo.id}
+              href="/photography"
+              className="relative h-64 overflow-hidden group border border-sandstone-300 dark:border-obsidian-700 shadow-sm"
+            >
+              <img
+                src={photo.imageUrl}
+                alt={photo.title}
+                className="w-full h-full object-cover img-reveal-hover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity p-4 flex flex-col justify-end text-white font-sans">
+                <span className="font-mono text-[9px] uppercase tracking-widest text-bronze-400 font-bold">
+                  {photo.category}
+                </span>
+                <h4 className="text-xs font-serif font-bold">{photo.title}</h4>
+                <span className="font-mono text-[9px] text-sandstone-300">{photo.camera} • {photo.focalLength}</span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Design Philosophy & Manifesto Quote */}
+      <section className="bg-sandstone-200 dark:bg-obsidian-800 border-y border-sandstone-300 dark:border-obsidian-700 py-16 transition-colors shadow-inner">
+        <div className="max-w-5xl mx-auto px-4 md:px-8 text-center space-y-6">
+          <span className="font-mono text-[10px] uppercase tracking-widest text-bronze-600 dark:text-bronze-400 font-bold">
+            Design Manifesto
+          </span>
+          <h2 className="text-3xl sm:text-5xl font-serif font-light leading-snug tracking-tight text-sandstone-900 dark:text-sandstone-50 italic">
+            "Architecture is not merely the enclosing of space, but a thermodynamic and tactile dialogue with site, sun, wind, and material."
+          </h2>
+          <div className="font-mono text-xs text-sandstone-800 dark:text-sandstone-300 tracking-wider">
+            SAMPATH KUMAR • ARCHITECTURAL DESIGN PHILOSOPHY
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

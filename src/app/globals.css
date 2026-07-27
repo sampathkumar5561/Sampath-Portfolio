@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-primary: #F4F0EA;
+    --bg-secondary: #EBE6DE;
+    --text-primary: #1A1A1A;
+    --text-secondary: #5A5854;
+    --accent: #9A7B56;
+    --border-color: #D8D2C8;
+  }
+
+  .dark {
+    --bg-primary: #0F0F10;
+    --bg-secondary: #161618;
+    --text-primary: #FAF8F5;
+    --text-secondary: #AAAAAA;
+    --accent: #C8A87C;
+    --border-color: #28282D;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-space-grotesk), 'Space Grotesk', system-ui, -apple-system, sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-syne), 'Syne', sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Custom Architectural Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #EBE6DE;
+}
+.dark ::-webkit-scrollbar-track {
+  background: #0F0F10;
+}
+::-webkit-scrollbar-thumb {
+  background: #9A7B56;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #555555;
+}
+
+/* Image Reveal Smooth Animations */
+.img-reveal-hover {
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), filter 0.7s ease;
+}
+.img-reveal-hover:hover {
+  transform: scale(1.03);
+}
+
+/* Luxury Monograph Glass Panel */
+.glass-panel {
+  background: rgba(244, 240, 234, 0.85);
+  backdrop-filter: blur(12px);
+}
+.dark .glass-panel {
+  background: rgba(15, 15, 16, 0.85);
+  backdrop-filter: blur(12px);
+}
