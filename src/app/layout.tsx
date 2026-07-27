@@ -29,20 +29,20 @@ const spaceMono = Space_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Sampath Kumar • Avant-Garde Architectural Portfolio & Monograph',
+  title: 'Sampath Kumar • Brutalist Architectural Portfolio & Monograph',
   description:
-    'Architectural portfolio and monograph of Sampath Kumar. Highlighting sustainable architecture, brutalist monolithic structures, material exploration, climate-responsive design, and architectural photography.',
+    'Brutalist architectural portfolio and monograph of Sampath Kumar. Highlighting sustainable architecture, monolithic concrete structures, terracotta material exploration, and climate-responsive design.',
   keywords: [
     'Sampath Kumar',
     'Architecture Student',
     'Brutalist Architecture',
     'Sustainable Architecture',
-    'Syne Typography',
+    'Terracotta Clay Tectonics',
     'Architectural Monograph',
   ],
   authors: [{ name: 'Sampath Kumar' }],
   openGraph: {
-    title: 'Sampath Kumar • Avant-Garde Architectural Monograph',
+    title: 'Sampath Kumar • Brutalist Architectural Monograph',
     description:
       'Designing thoughtful spaces through sustainability, raw materials, research, and human experience.',
     type: 'website',
@@ -60,7 +60,7 @@ export default function RootLayout({
       lang="en"
       className={`dark ${syne.variable} ${spaceGrotesk.variable} ${spaceMono.variable} scroll-smooth`}
     >
-      <body className="antialiased font-sans bg-sandstone-100 text-sandstone-900 dark:bg-obsidian-900 dark:text-sandstone-50 selection:bg-bronze-600 selection:text-white dark:selection:bg-bronze-400 dark:selection:text-black transition-colors duration-300">
+      <body className="antialiased font-sans bg-concrete-100 text-concrete-900 dark:bg-concrete-900 dark:text-concrete-100 selection:bg-terracotta-500 selection:text-white dark:selection:bg-terracotta-400 dark:selection:text-black transition-colors duration-300">
         <CMSProvider>
           <CustomCursor />
           <BlueprintOverlay />

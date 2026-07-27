@@ -4,21 +4,21 @@
 
 @layer base {
   :root {
-    --bg-primary: #F4F0EA;
-    --bg-secondary: #EBE6DE;
-    --text-primary: #1A1A1A;
-    --text-secondary: #5A5854;
-    --accent: #9A7B56;
-    --border-color: #D8D2C8;
+    --bg-primary: #F2F1ED;
+    --bg-secondary: #E5E3DC;
+    --text-primary: #121316;
+    --text-secondary: #4E5057;
+    --accent: #C85A32;
+    --border-color: #D6D4CB;
   }
 
   .dark {
-    --bg-primary: #0F0F10;
-    --bg-secondary: #161618;
-    --text-primary: #FAF8F5;
-    --text-secondary: #AAAAAA;
-    --accent: #C8A87C;
-    --border-color: #28282D;
+    --bg-primary: #121316;
+    --bg-secondary: #1C1D21;
+    --text-primary: #F2F1ED;
+    --text-secondary: #A0A3AD;
+    --accent: #E07A5F;
+    --border-color: #2B2C32;
   }
 
   body {
@@ -32,25 +32,26 @@
   h1, h2, h3, .font-display {
     font-family: var(--font-syne), 'Syne', sans-serif;
     letter-spacing: -0.02em;
+    font-weight: 700;
   }
 }
 
-/* Custom Architectural Scrollbar */
+/* Custom Brutalist Architectural Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #EBE6DE;
+  background: #E5E3DC;
 }
 .dark ::-webkit-scrollbar-track {
-  background: #0F0F10;
+  background: #121316;
 }
 ::-webkit-scrollbar-thumb {
-  background: #9A7B56;
+  background: #C85A32;
 }
 .dark ::-webkit-scrollbar-thumb {
-  background: #555555;
+  background: #E07A5F;
 }
 
 /* Image Reveal Smooth Animations */
@@ -61,12 +62,12 @@
   transform: scale(1.03);
 }
 
-/* Luxury Monograph Glass Panel */
+/* Brutalist Panel */
 .glass-panel {
-  background: rgba(244, 240, 234, 0.85);
+  background: rgba(242, 241, 237, 0.9);
   backdrop-filter: blur(12px);
 }
 .dark .glass-panel {
-  background: rgba(15, 15, 16, 0.85);
+  background: rgba(18, 19, 22, 0.9);
   backdrop-filter: blur(12px);
 }

@@ -41,22 +41,22 @@ export const Navigation: React.FC = () => {
       <header
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
           isScrolled
-            ? 'glass-panel border-b border-sandstone-300 dark:border-obsidian-600 py-3 shadow-sm'
+            ? 'glass-panel border-b border-concrete-300 dark:border-concrete-700 py-3 shadow-sm'
             : 'bg-transparent py-6'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 md:px-8 flex items-center justify-between">
           {/* Brand Monograph Title */}
           <Link href="/" className="group flex items-center gap-3">
-            <div className="w-9 h-9 bg-bronze-600 text-white flex items-center justify-center font-serif font-bold text-sm tracking-tighter transition-transform group-hover:rotate-45 shadow-sm">
+            <div className="w-9 h-9 bg-terracotta-500 text-white flex items-center justify-center font-display font-bold text-sm tracking-tighter transition-transform group-hover:rotate-45 shadow-sm">
               SK
             </div>
             <div>
-              <span className="block font-serif font-semibold text-base tracking-tight text-sandstone-900 dark:text-sandstone-50">
+              <span className="block font-display font-bold text-base tracking-tight text-concrete-900 dark:text-concrete-100">
                 SAMPATH KUMAR
               </span>
-              <span className="block font-mono text-[9px] uppercase tracking-widest text-bronze-600 dark:text-bronze-400">
-                Architectural Monograph
+              <span className="block font-mono text-[9px] uppercase tracking-widest text-terracotta-500 dark:text-terracotta-400 font-bold">
+                Brutalist Architectural Monograph
               </span>
             </div>
           </Link>
@@ -71,13 +71,13 @@ export const Navigation: React.FC = () => {
                   href={link.href}
                   className={`transition-colors py-1 relative ${
                     isActive
-                      ? 'text-bronze-600 dark:text-bronze-400 font-bold'
-                      : 'text-sandstone-800 hover:text-bronze-600 dark:text-sandstone-200 dark:hover:text-bronze-400'
+                      ? 'text-terracotta-500 dark:text-terracotta-400 font-bold'
+                      : 'text-concrete-900 hover:text-terracotta-500 dark:text-concrete-200 dark:hover:text-terracotta-400'
                   }`}
                 >
                   {link.label}
                   {isActive && (
-                    <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-bronze-600 dark:bg-bronze-400" />
+                    <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-terracotta-500 dark:bg-terracotta-400" />
                   )}
                 </Link>
               );
@@ -89,11 +89,11 @@ export const Navigation: React.FC = () => {
             {/* Search Command Palette Trigger */}
             <button
               onClick={() => setIsSearchOpen(true)}
-              className="p-2 border border-sandstone-400 dark:border-obsidian-600 hover:bg-sandstone-200 dark:hover:bg-obsidian-700 transition-colors flex items-center gap-2 text-sandstone-800 dark:text-sandstone-200"
+              className="p-2 border border-concrete-300 dark:border-concrete-700 hover:bg-concrete-200 dark:hover:bg-concrete-800 transition-colors flex items-center gap-2 text-concrete-800 dark:text-concrete-200"
               title="Command Palette (Ctrl + K)"
             >
               <Search className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline text-[10px] bg-sandstone-200 dark:bg-obsidian-700 px-1.5 py-0.5 border border-sandstone-400 dark:border-obsidian-600">
+              <span className="hidden sm:inline text-[10px] bg-concrete-200 dark:bg-concrete-800 px-1.5 py-0.5 border border-concrete-300 dark:border-concrete-700">
                 Ctrl+K
               </span>
             </button>
@@ -103,8 +103,8 @@ export const Navigation: React.FC = () => {
               onClick={toggleDraftMode}
               className={`p-2 border transition-colors flex items-center gap-1.5 text-[10px] uppercase font-mono ${
                 draftMode
-                  ? 'border-bronze-600 bg-bronze-600 text-white dark:bg-bronze-500 dark:text-black font-bold'
-                  : 'border-sandstone-400 dark:border-obsidian-600 text-sandstone-800 dark:text-sandstone-200 hover:bg-sandstone-200 dark:hover:bg-obsidian-700'
+                  ? 'border-terracotta-500 bg-terracotta-500 text-white dark:bg-terracotta-400 dark:text-black font-bold'
+                  : 'border-concrete-300 dark:border-concrete-700 text-concrete-800 dark:text-concrete-200 hover:bg-concrete-200 dark:hover:bg-concrete-800'
               }`}
               title="Toggle Architectural CAD Grid"
             >
@@ -115,16 +115,16 @@ export const Navigation: React.FC = () => {
             {/* Dark / Light Mode Toggle */}
             <button
               onClick={toggleDarkMode}
-              className="p-2 border border-sandstone-400 dark:border-obsidian-600 text-sandstone-800 dark:text-sandstone-200 hover:bg-sandstone-200 dark:hover:bg-obsidian-700 transition-colors"
+              className="p-2 border border-concrete-300 dark:border-concrete-700 text-concrete-800 dark:text-concrete-200 hover:bg-concrete-200 dark:hover:bg-concrete-800 transition-colors"
               title="Toggle Theme"
             >
-              {darkMode ? <Sun className="w-3.5 h-3.5 text-bronze-400" /> : <Moon className="w-3.5 h-3.5 text-bronze-600" />}
+              {darkMode ? <Sun className="w-3.5 h-3.5 text-terracotta-400" /> : <Moon className="w-3.5 h-3.5 text-terracotta-500" />}
             </button>
 
             {/* Mobile Menu Button */}
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="lg:hidden p-2 border border-sandstone-400 dark:border-obsidian-600 text-sandstone-900 dark:text-white"
+              className="lg:hidden p-2 border border-concrete-300 dark:border-concrete-700 text-concrete-900 dark:text-white"
             >
               {isMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
@@ -134,14 +134,14 @@ export const Navigation: React.FC = () => {
 
       {/* Fullscreen Mobile Architectural Navigation Drawer */}
       {isMenuOpen && (
-        <div className="fixed inset-0 z-50 bg-sandstone-100 dark:bg-obsidian-900 flex flex-col justify-between p-8 font-sans transition-all duration-300">
-          <div className="flex items-center justify-between pb-6 border-b border-sandstone-300 dark:border-obsidian-700">
-            <div className="font-serif font-bold text-lg tracking-tight text-sandstone-900 dark:text-white">
+        <div className="fixed inset-0 z-50 bg-concrete-100 dark:bg-concrete-900 flex flex-col justify-between p-8 font-sans transition-all duration-300">
+          <div className="flex items-center justify-between pb-6 border-b border-concrete-300 dark:border-concrete-700">
+            <div className="font-display font-bold text-lg tracking-tight text-concrete-900 dark:text-white">
               SAMPATH KUMAR • MONOGRAPH INDEX
             </div>
             <button
               onClick={() => setIsMenuOpen(false)}
-              className="p-2 border border-sandstone-400 dark:border-obsidian-600 text-sandstone-900 dark:text-white"
+              className="p-2 border border-concrete-300 dark:border-concrete-700 text-concrete-900 dark:text-white"
             >
               <X className="w-5 h-5" />
             </button>
@@ -153,13 +153,13 @@ export const Navigation: React.FC = () => {
                 key={link.href}
                 href={link.href}
                 onClick={() => setIsMenuOpen(false)}
-                className="group flex items-center justify-between p-4 border border-sandstone-300 dark:border-obsidian-700 hover:bg-bronze-600 hover:text-white dark:hover:bg-bronze-600 transition-all"
+                className="group flex items-center justify-between p-4 border border-concrete-300 dark:border-concrete-700 hover:bg-terracotta-500 hover:text-white dark:hover:bg-terracotta-500 transition-all"
               >
                 <div className="flex items-center gap-4">
-                  <span className="font-mono text-xs text-bronze-600 dark:text-bronze-400 group-hover:text-white">
+                  <span className="font-mono text-xs text-terracotta-500 dark:text-terracotta-400 group-hover:text-white">
                     0{idx + 1}
                   </span>
-                  <span className="font-serif font-medium text-lg tracking-wide">
+                  <span className="font-display font-medium text-lg tracking-wide">
                     {link.label}
                   </span>
                 </div>
@@ -168,12 +168,12 @@ export const Navigation: React.FC = () => {
             ))}
           </div>
 
-          <div className="pt-6 border-t border-sandstone-300 dark:border-obsidian-700 flex justify-between items-center text-xs font-mono text-sandstone-800 dark:text-sandstone-300">
-            <div>Sustainable & Brutalist Architecture</div>
+          <div className="pt-6 border-t border-concrete-300 dark:border-concrete-700 flex justify-between items-center text-xs font-mono text-concrete-800 dark:text-concrete-300">
+            <div>Sustainable Brutalist Architecture</div>
             <Link
               href="/admin"
               onClick={() => setIsMenuOpen(false)}
-              className="px-3 py-1 border border-bronze-600 text-bronze-600 dark:text-bronze-400 text-[10px] uppercase font-bold"
+              className="px-3 py-1 border border-terracotta-500 text-terracotta-500 dark:text-terracotta-400 text-[10px] uppercase font-bold"
             >
               Admin CMS
             </Link>
