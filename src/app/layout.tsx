@@ -5,6 +5,7 @@ import { CMSProvider } from '@/context/CMSContext';
 import { Navigation } from '@/components/Navigation';
 import { Footer } from '@/components/Footer';
 import { BlueprintOverlay } from '@/components/BlueprintOverlay';
+import { BlueprintLoader } from '@/components/BlueprintLoader';
 import { CustomCursor } from '@/components/CustomCursor';
 
 const syne = Syne({
@@ -62,6 +63,7 @@ export default function RootLayout({
     >
       <body className="antialiased font-sans bg-concrete-100 text-concrete-900 dark:bg-concrete-900 dark:text-concrete-100 selection:bg-terracotta-500 selection:text-white dark:selection:bg-terracotta-400 dark:selection:text-black transition-colors duration-300">
         <CMSProvider>
+          <BlueprintLoader />
           <CustomCursor />
           <BlueprintOverlay />
           <Navigation />
